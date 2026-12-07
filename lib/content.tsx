@@ -4,7 +4,7 @@ export const LINKS = {
   github: 'https://github.com/wisdomlayer/wisdom',
   docs: 'https://wisdomlayer.github.io/wisdom-docs',
   org: 'https://github.com/wisdomlayer',
-  npm: 'https://www.npmjs.com/package/@oqura/wisdom',
+  npm: 'https://www.npmjs.com/package/@wisdomlayer/wisdom',
   youtube: 'https://www.youtube.com/watch?v=m9UEGSE04fQ',
   /** The booking page, e.g. https://cal.com/you/talk. Empty: the "Talk to us" section is left out of production. */
   talk: 'https://cal.com/swaraj-biswal-tqg9a2/talk-to-us',
@@ -16,7 +16,7 @@ export const FOUNDERS: [name: string, github: string, role: string][] = [
   ['Swadhin Biswal', 'swadhin505', 'co-founder'],
 ];
 
-export const INSTALL = 'npm install -g @oqura/wisdom';
+export const INSTALL = 'npm install -g @wisdomlayer/wisdom';
 
 /** GitHub's mark, a 24x24 path: in the nav and the footer. */
 export const GITHUB_ICON =
@@ -28,28 +28,30 @@ export const GITHUB_ICON =
  * team dashboard. It pushes only on a yes and never merges; trusting commands and deploying stay the person's own.
  * Kept the same as the docs' quick start (wisdom-docs, getting-started/quick-start.mdx).
  */
-export const SETUP_PROMPT = `Set up Wisdom (${LINKS.github}, npm package @oqura/wisdom) in this project for me. Docs: ${LINKS.docs}
+export const SETUP_PROMPT = `Set up Wisdom (${LINKS.github}, npm package @wisdomlayer/wisdom) in this project for me. Docs: ${LINKS.docs}
 
 Go straight through without asking. Ask me only the questions in steps 4 and 6. Stop and tell me only when this prompt says so, or when a command fails in a way it doesn't expect: then show me the error and don't try another way.
 
 Rules:
 - Run only the commands in this prompt. If one is blocked by your sandbox or permissions, ask me to allow it.
-- Never read, print, copy or commit anything inside .wisdom/. It holds my transcripts and logins, unredacted.
-- Never edit Wisdom's hooks, my agent's settings or wisdom.yaml by hand.
+- Never read, print, copy or commit anything inside .wisdom/. It holds my transcripts, unredacted.
+- Never edit Wisdom's hooks, my agent's settings, wisdom.yaml or wisdom-team.yaml by hand.
 - Push or create a repository only after I say yes to it. Never force-push, never merge, and never commit to the main branch.
-- Never run \`wisdom team trust\`, \`wisdom commits deploy\` or anything with \`--trust-all-hooks\`. Those are mine to run in my own terminal.
+- Never run \`wisdom team trust\`, \`wisdom commits deploy\`, \`wisdom uninstall\`, \`wisdom disconnect --delete\` or anything with \`--trust-all-hooks\`. Those are mine to run in my own terminal.
 - Never ask me for a password, token or key, and never let me paste one into this chat. They go only into the prompts of the commands I run myself.
 - On Windows PowerShell with scripts blocked, use npm.cmd and wisdom.cmd.
 
-1. Look. Run \`node --version\`, \`git rev-parse --show-toplevel\`, \`git remote -v\`, \`wisdom --version\`, \`npm view @oqura/wisdom version\` and \`git ls-files wisdom-team.yaml\`. An error from these is an answer (not installed, not a git repository), not a failure.
+1. Look. Run \`node --version\`, \`git rev-parse --show-toplevel\`, \`git remote -v\`, \`wisdom --version\`, \`npm view @wisdomlayer/wisdom version\`, \`npm ls -g --depth=0 @oqura/wisdom\` and \`git ls-files wisdom-team.yaml\`. An error or an empty answer from these is an answer (not installed, not a git repository), not a failure.
    - Node older than 24: stop and tell me.
    - In a git repository, work from its top folder from now on. Not a git repository: go on; Wisdom records here, but commit records and team mode need git.
 
-2. Install or update.
-   - Not installed: \`npm install -g @oqura/wisdom\`. Exactly that name, never npx. If it needs sudo or admin rights, stop and tell me.
-   - Older than the newest: \`wisdom daemon stop\`, then \`npm install -g @oqura/wisdom@latest\`. If npm fails with EBUSY or EPERM, Wisdom is still running for another project: stop and tell me to run \`wisdom daemon stop\` there.
+2. Install or update. Never npx. If npm needs sudo or admin rights, stop and tell me. If npm fails with EBUSY or EPERM, Wisdom is still running for another project: stop and tell me to run \`wisdom daemon stop\` there.
+   - @oqura/wisdom is installed (Wisdom 0.6.2 or older, under its old name): \`wisdom daemon stop\`, \`npm uninstall -g @oqura/wisdom\`, then \`npm install -g @wisdomlayer/wisdom\`.
+   - Not installed: \`npm install -g @wisdomlayer/wisdom\`. Exactly that name.
+   - Older than the newest: \`wisdom daemon stop\`, then \`npm install -g @wisdomlayer/wisdom@latest\`.
 
 3. Connect. Run \`wisdom connect\`, then \`wisdom doctor\`, then (in a git repository) \`git status --short\`.
+   - From your shell, \`wisdom connect\` asks nothing: it records every agent installed here (claude, codex, pi), and leaves team mode as it is. That is expected.
    - Doctor exits with an error when it finds a problem; that is expected. Note each \`problem\` line and its fix for the end. Run the fix only if it is \`wisdom connect\`.
    - Git should show no new files from Wisdom: it lists them in .git/info/exclude.
 
@@ -67,27 +69,28 @@ Rules:
      **Turn on team mode?**
      No: skip team mode.
      Yes, and there is no remote: \`gh repo create <this folder's name> --private --source . --remote origin --push\`, then go on.
-     Yes: run \`wisdom team init\` (without a terminal it asks nothing and writes no CI file; that is expected), then \`wisdom connect\` again (it installs the git hooks), then \`wisdom doctor\`. Then \`git switch -c wisdom-team-mode\`, \`git add wisdom-team.yaml\`, and \`git commit -m "Turn on Wisdom team mode"\`, with exactly that message (Wisdom's hook adds its own line). Show me the commit.
+     Yes: \`wisdom connect\` asks about team mode only at a person's terminal, so tell me to run \`wisdom connect\` in my own terminal in this folder (not through this chat) and answer: "Share sessions with a team through this repo?" → 2, Yes, I maintain this repo. "Set up the team's Commits dashboard on Vercel now?" → no, for now. "Add a CI check that keeps records linked after merges?" → yes. "Bring teammates' records when you git pull?" → yes. Wait until I say it finished, or paste what it printed.
+     Then check: \`git status --short\` shows a new wisdom-team.yaml (and .github/workflows/wisdom-relink.yml if I said yes to the CI check), and run \`wisdom doctor\`. Then \`git switch -c wisdom-team-mode\`, \`git add wisdom-team.yaml\` (and \`.github/workflows/wisdom-relink.yml\`, if it is there), and \`git commit -m "Turn on Wisdom team mode"\`, with exactly that message (Wisdom's hook adds its own line). Show me the commit.
      Then ask me: **Push this branch and open a pull request?** Say that merging it turns team mode on for everyone, so the merge is mine (or my team's) to make.
      On yes: \`git push -u origin wisdom-team-mode\`. On GitHub with gh logged in, also \`gh pr create --base <main branch> --head wisdom-team-mode --title "Turn on Wisdom team mode" --body "Turns on Wisdom team mode: after this merges, each push sends the sessions behind its commits, and each commit's record, to this repository as hidden refs. Each teammate then runs wisdom connect."\`, with exactly that body, and show me the link. Otherwise show me the link git printed, if any.
 
 5. Finish. One short report:
-   - Installed: the Wisdom version, and what \`wisdom connect\` set up.
+   - Installed: the Wisdom version, and which agents \`wisdom connect\` set up.
    - Restart: quit this agent and start it again in this folder (\`claude\`, \`codex\` or \`pi\`), so the next session records from its start. This one records only from the moment Wisdom was connected, if at all. Codex: trust the project, then approve Wisdom's hooks once in /hooks. Pi: trust the project when it asks.
-   - Read it with \`wisdom glance latest\`, or the Usage address doctor printed.
+   - Read it with \`wisdom glance latest\`, or in the browser at the address \`wisdom view usage\` prints.
    - Any doctor problems, with their fixes.
    - Team mode, if on, as its own section:
-     - My pushes now send the sessions behind my commits; stop with \`wisdom team hooks off\`. Anything I must trust myself, and the dashboard address, if there is one.
-     - Optional: \`wisdom team sync on\`, if I want \`git pull\` to bring the team's records.
+     - My pushes now send the sessions behind my commits. Anything I must trust myself, and the dashboard address, if there is one.
+     - If \`git pull\` doesn't bring the team's records yet: \`wisdom team sync on\`, optional.
      - If I just turned it on, numbered next steps, with exact commands:
        1. Merge it (mine to do): the pull request on GitHub, or \`git switch main\`, \`git merge wisdom-team-mode\`, \`git push\`. If I didn't push yet: \`git push -u origin wisdom-team-mode\` first.
        2. Each teammate: \`git pull\`, then the setup prompt or \`wisdom connect\`.
-       3. See it work: commit and push some agent work, then \`wisdom glance --commit HEAD\`, or the Commits address doctor printed (on this machine). Teammates: \`wisdom team fetch\`, then \`wisdom glance --commit <sha>\`.
+       3. See it work: commit and push some agent work, then \`wisdom glance --commit HEAD\`, or the address \`wisdom view commits\` prints (on this machine). Teammates: \`wisdom team fetch\`, then \`wisdom glance --commit <sha>\`.
    - The team dashboard, if team mode is on and there is none yet. End with this, as its own short section: what it is (a web page of each commit with the sessions behind it, behind a GitHub sign-in, hosted on my Vercel account, built by GitHub Actions, which also links GitHub's squash and rebase merges), then two lists:
      - **You provide:** the repository on github.com, private; admin rights on it; a Vercel account (a company needs Vercel Pro; only the person deploying needs a seat); about ten minutes in a browser, running one command in your own terminal.
      - **I do:** check your GitHub and Vercel logins, create a private GitHub repository if you have none, walk you through the command step by step, check what it set up, then commit it and open the pull request.
      Then: "After you've merged, tell me "set up the dashboard" and we'll do it."
-   - Undo: \`wisdom disconnect\`, and \`wisdom team hooks off\` in team mode.
+   - Undo: \`wisdom disconnect\` stops recording here and, in team mode, removes Wisdom's git hooks too. Before removing Wisdom itself: \`wisdom uninstall\`, in my own terminal.
 
 6. The team dashboard, only when I ask for it (team mode must be merged into the main branch).
    - Run \`git switch <main branch>\`, \`git pull\`, then check, changing nothing: \`git ls-files wisdom-team.yaml\` (not there: tell me to merge team mode first, and stop), \`git remote -v\`, \`gh auth status\`, \`gh repo view --json visibility -q .visibility\`, and \`npx --yes vercel@67 whoami\` (npx is fine for Vercel's CLI). Not logged in is an answer, not a failure.
@@ -100,9 +103,9 @@ Rules:
      5. Opens Vercel's token page: I create a token and copy it. With gh logged in, gh asks me to paste it, and stores it as the repository secret WISDOM_VERCEL_TOKEN; otherwise the command opens the GitHub page to add it myself.
      6. Writes .github/workflows/wisdom.yml and adds a \`commits:\` section to wisdom-team.yaml.
      If it stops, running it again picks up where it left off. Then wait until I say it finished, or paste what it printed.
-   - Check: \`git status --short\` shows .github/workflows/wisdom.yml and a changed wisdom-team.yaml with a \`commits:\` section; \`gh secret list\` shows WISDOM_VERCEL_TOKEN. Tell me what is missing, if anything.
-   - Then \`git switch -c wisdom-dashboard\`, \`git add .github/workflows/wisdom.yml wisdom-team.yaml\`, \`git commit -m "Add the Wisdom team dashboard"\`, with exactly that message. Ask me: **Push this branch and open a pull request?** On yes: \`git push -u origin wisdom-dashboard\` and \`gh pr create --base <main branch> --head wisdom-dashboard --title "Add the Wisdom team dashboard" --body "Builds and deploys the team's Wisdom dashboard, checks pull requests, and links GitHub's squash and rebase merges."\`, with exactly that body, and show me the link.
-   - Tell me: once I merge it, GitHub Actions builds the dashboard, and a few minutes later it is at the address the command printed. Teammates sign in with GitHub.`;
+   - Check: \`git status --short\` shows .github/workflows/wisdom.yml and a changed wisdom-team.yaml with a \`commits:\` section; \`gh secret list\` shows WISDOM_VERCEL_TOKEN. Tell me what is missing, if anything. If the command removed .github/workflows/wisdom-relink.yml (the new file links merges too), include that removal in the commit.
+   - Then \`git switch -c wisdom-dashboard\`, \`git add .github/workflows/ wisdom-team.yaml\`, \`git commit -m "Add the Wisdom team dashboard"\`, with exactly that message. Ask me: **Push this branch and open a pull request?** On yes: \`git push -u origin wisdom-dashboard\` and \`gh pr create --base <main branch> --head wisdom-dashboard --title "Add the Wisdom team dashboard" --body "Builds and deploys the team's Wisdom dashboard, checks pull requests, and links GitHub's squash and rebase merges."\`, with exactly that body, and show me the link.
+   - Tell me: once I merge it, GitHub Actions builds the dashboard, and a few minutes later it is at the address the command printed (\`wisdom view commits --team\` prints it too). Teammates sign in with GitHub.`;
 
 /** The hero walkthrough: the film rendered to MP4 (see README, "The film"). */
 export const WALKTHROUGH = {
@@ -265,7 +268,7 @@ export const FAQS: [question: string, answer: ReactNode][] = [
     'Does it hold up with squash merges, rebases and CI?',
     <>
       Yes. Amends, rebases, GitHub squash and rebase merges, and filter-repo keep their links to
-      the original commits. In CI, <code>wisdom check --range</code> confirms each agent commit
+      the original commits. In CI, <code>wisdom team check --range</code> confirms each agent commit
       carries its record, and a relink job links what GitHub makes at a merge. Wisdom never blocks
       an agent, a commit or a push.
     </>,
