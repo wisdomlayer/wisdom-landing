@@ -120,5 +120,39 @@ export function Portrait({
   );
 }
 
+// Shared ink for every diagram: hairline wires, quiet cards, small uppercase labels.
+export const ink = {
+  wire: '#3d4956',
+  card: '#0e151b',
+  edge: '#2b3641',
+  label: '#8593a0',
+  text: '#d5dde5',
+};
+
+// A straight, right-angled wire through the given points.
+export function wire(points: [number, number][]) {
+  return 'M' + points.map(([x, y]) => `${x} ${y}`).join('L');
+}
+
+export function Label({
+  x,
+  y,
+  children,
+  anchor = 'middle',
+  fill = ink.label,
+}: {
+  x: number;
+  y: number;
+  children: string;
+  anchor?: 'start' | 'middle' | 'end';
+  fill?: string;
+}) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fill={fill} fontSize="12.5" letterSpacing="1.6">
+      {children.toUpperCase()}
+    </text>
+  );
+}
+
 export const mark =
   'M0 0h5v5H0zM24 0h5v5h-5zM0 6h5v5H0zM12 6h5v5h-5zM24 6h5v5h-5zM6 12h5v5h-5zM18 12h5v5h-5z';

@@ -1,5 +1,5 @@
 import { LINKS } from '@/lib/content';
-import { Portrait, SessionBubble, mark } from './team-art';
+import { Label, Portrait, SessionBubble, ink, mark, wire } from './team-art';
 import feature from './feature.module.css';
 import styles from './team-art.module.css';
 
@@ -29,26 +29,36 @@ export function Onboarding() {
 }
 
 // Follow the question backwards along the commit history to the recorded decision.
-const lookup = 'M450 120V176H90V253';
+const lookup = wire([
+  [450, 120],
+  [450, 176],
+  [90, 176],
+  [90, 256],
+]);
+
+const rows = [
+  { name: 'Request', width: 150 },
+  { name: 'Decision', width: 176, picked: true },
+  { name: 'Tests', width: 96 },
+];
 
 function TeamHistory() {
   return (
-    <svg className={styles.art} viewBox="0 0 540 366" fill="none" aria-hidden="true">
-      <text x="450" y="22" textAnchor="middle" fill="#d6deea">
+    <svg className={styles.art} viewBox="0 0 540 384" fill="none" aria-hidden="true">
+      <Label x={450} y={18}>
         New teammate
-      </text>
-      <Portrait person="newcomer" x={450} y={79} size={76} withAgent />
+      </Label>
+      <Portrait person="newcomer" x={450} y={76} size={70} withAgent />
       <path
-        d="M63 45H359Q371 45 371 57V67L386 79L371 91V101Q371 113 359 113H63Q51 113 51 101V57Q51 45 63 45Z"
-        fill="#1e1b2e"
-        stroke="#8066aa"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        d="M56 50H360Q366 50 366 56V68L378 76L366 84V96Q366 102 360 102H56Q50 102 50 96V56Q50 50 56 50Z"
+        fill={ink.card}
+        stroke="#3d3452"
+        strokeWidth="1.25"
       />
-      <text x="211" y="86" textAnchor="middle" fill="#e2d5f8" fontSize="20">
+      <text x="208" y="82" textAnchor="middle" fill="#e2d5f8" fontSize="19">
         Why this approach?
       </text>
-      <path d="M450 120V176M90 176V253" stroke="#617081" strokeWidth="2" />
+      <path d="M450 120V176M90 176V256" stroke={ink.wire} strokeWidth="1.25" />
       <g className={styles.history}>
         <path d="M0 176H540" stroke="#369954" strokeWidth="2" />
         <path d={lookup} pathLength="1" className={`${styles.travel} ${styles.lookup}`} />
@@ -70,27 +80,40 @@ function TeamHistory() {
       </g>
       <rect x="446" y="172" width="8" height="8" fill="var(--g4)" />
       <rect x="86" y="172" width="8" height="8" fill="#c8a6ff" />
-      <text x="450" y="211" textAnchor="middle" fill="#89c99a">
-        HEAD
-      </text>
-      <SessionBubble x={90} y={218} />
-      <Portrait person={0} x={90} y={294} size={76} withAgent />
+      <Label x={450} y={210} fill="#89c99a">
+        head
+      </Label>
+      <SessionBubble x={90} y={222} />
+      <Portrait person={0} x={90} y={306} size={70} withAgent />
       <g className={styles.source}>
         <path
-          d="M181 238H477Q489 238 489 250V338Q489 350 477 350H181Q169 350 169 338V306L154 294L169 282V250Q169 238 181 238Z"
-          fill="#111a20"
-          stroke="#40505e"
-          strokeWidth="1.5"
+          d="M176 246H482Q488 246 488 252V368Q488 374 482 374H176Q170 374 170 368V318L156 306L170 294V252Q170 246 176 246Z"
+          fill={ink.card}
+          stroke={ink.edge}
+          strokeWidth="1.25"
           strokeLinejoin="round"
         />
-        <path d={mark} transform="translate(192 258)" fill="var(--g4)" />
-        <text x="235" y="273" fill="#dce6ef" fontWeight="500">
+        <path d={mark} transform="translate(190 262) scale(0.75)" fill="var(--g4)" />
+        <text x="222" y="275" fill={ink.text} fontSize="16" fontWeight="600">
           Original session
         </text>
-        <g strokeWidth="6" strokeLinecap="round">
-          <path d="M196 297h47m14 0h87m14 0h96M196 331h64m14 0h43" stroke="#465462" />
-          <path d="M196 314h95m14 0h67m14 0h31" stroke="#b699df" />
-        </g>
+        <path d="M170 290H488" stroke={ink.edge} strokeWidth="1.25" />
+        {rows.map(({ name, width, picked }, i) => (
+          <g key={name} transform={`translate(0 ${314 + i * 24})`}>
+            {picked && <rect x="178" y="-11" width="302" height="22" rx="4" fill="#1c1829" />}
+            <text x="190" y="5" fontSize="13" fill={picked ? '#dac6fa' : ink.label}>
+              {name}
+            </text>
+            <rect
+              x="280"
+              y="-3"
+              width={width}
+              height="6"
+              rx="1.5"
+              fill={picked ? '#b699df' : '#3e4b58'}
+            />
+          </g>
+        ))}
       </g>
     </svg>
   );

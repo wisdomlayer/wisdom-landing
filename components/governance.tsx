@@ -1,4 +1,5 @@
-import { Portrait, mark } from './team-art';
+import type { ReactNode } from 'react';
+import { Label, Portrait, ink, mark, wire } from './team-art';
 import feature from './feature.module.css';
 import styles from './team-art.module.css';
 
@@ -27,76 +28,111 @@ export function Governance() {
   );
 }
 
-const branch = 'M49 182C104 182 60 88 134 88H321C393 88 354 182 436 182';
+const branch = wire([
+  [92, 160],
+  [92, 76],
+  [436, 76],
+  [436, 160],
+]);
+const commits = [49, 92, 135, 178, 221, 264, 307, 350, 393, 436, 479, 522];
+
+function Row({
+  y,
+  icon,
+  name,
+  value,
+}: {
+  y: number;
+  icon: ReactNode;
+  name: string;
+  value: ReactNode;
+}) {
+  return (
+    <g transform={`translate(0 ${y})`} fontSize="15">
+      {icon}
+      <text x="148" y="5" fill={ink.label}>
+        {name}
+      </text>
+      <text x="426" y="5" textAnchor="end" fill={ink.text}>
+        {value}
+      </text>
+    </g>
+  );
+}
+
 function AuditHistory() {
   return (
-    <svg className={styles.art} viewBox="0 0 540 368" fill="none" aria-hidden="true">
-      <g textAnchor="middle" fill="#d5dee8">
-        <text x="135" y="27">
+    <svg className={styles.art} viewBox="0 0 540 392" fill="none" aria-hidden="true">
+      <g textAnchor="middle">
+        <Label x={200} y={20}>
           Author
-        </text>
-        <text x="320" y="27">
+        </Label>
+        <Label x={340} y={20}>
           Reviewer
-        </text>
+        </Label>
       </g>
-      <path d="M6 182H534" stroke="#36844c" strokeWidth="2.5" />
-      <path d={branch} stroke="#896cb5" strokeWidth="2.5" />
+      <g className={styles.history}>
+        <path d="M0 160H540" stroke="#36844c" strokeWidth="2" />
+        {commits.map((x) => (
+          <circle key={x} cx={x} cy="160" r="5" stroke="#399a54" strokeWidth="2" fill="var(--bg)" />
+        ))}
+      </g>
+      <path d={branch} stroke="#7d68a0" strokeWidth="2" />
       <path d={branch} className={styles.travel} pathLength="1" />
-      {[211, 249].map((x) => (
-        <circle key={x} cx={x} cy="88" r="6" fill="#191427" stroke="#b996f1" strokeWidth="2" />
-      ))}
-      <Portrait person={0} x={135} y={88} size={66} withAgent />
-      <Portrait person={1} x={320} y={88} size={66} />
-      <g transform="translate(346 110)">
-        <circle r="17" fill="#153925" stroke="#0d1117" strokeWidth="4" />
-        <path d="M-7 0l5 5 10-11" className={styles.approval} stroke="#62de8e" strokeWidth="3.5" />
+      <circle cx="270" cy="76" r="5" fill="#191427" stroke="#b996f1" strokeWidth="2" />
+      <Portrait person={0} x={200} y={76} size={56} withAgent />
+      <Portrait person={1} x={340} y={76} size={56} />
+      <g transform="translate(362 96)">
+        <circle r="14" fill="#153925" stroke="var(--bg)" strokeWidth="3" />
+        <path d="M-6 0l4 4 8-9" className={styles.approval} stroke="#62de8e" strokeWidth="3" />
       </g>
-      <text x="12" y="165" fill="#91a6b5">
+      <Label x={12} y={148} anchor="start">
         main
-      </text>
-      <text x="436" y="149" textAnchor="middle" fill="#81d99d">
-        Merged
-      </text>
-      {[49, 92, 135, 178, 221, 264, 307, 350, 393, 436, 479, 522].map((x) => (
-        <circle
-          key={x}
-          cx={x}
-          cy="182"
-          r={x === 436 ? 11 : 5.5}
-          stroke={x === 436 ? '#58db79' : '#399a54'}
-          strokeWidth="2"
-          fill="var(--bg)"
-        />
-      ))}
-      <rect x="432" y="178" width="8" height="8" fill="var(--g4)" />
-      <path d="M436 194V206Q436 222 420 222H290Q270 222 270 250" stroke="#44805c" strokeWidth="2" />
+      </Label>
+      <circle cx="436" cy="160" r="10" stroke="#58db79" strokeWidth="2" fill="var(--bg)" />
+      <rect x="432" y="156" width="8" height="8" fill="var(--g4)" />
+      <Label x={452} y={188} anchor="start" fill="#81d99d">
+        merged
+      </Label>
+      <path d="M436 170V224" stroke="#44805c" strokeWidth="1.25" />
+
       <g className={styles.receipt}>
         <rect
-          x="120"
-          y="250"
-          width="300"
-          height="100"
-          rx="12"
-          fill="#121d22"
-          stroke="#395149"
-          strokeWidth="1.5"
+          x="96"
+          y="224"
+          width="348"
+          height="164"
+          rx="6"
+          fill={ink.card}
+          stroke={ink.edge}
+          strokeWidth="1.25"
         />
-        <path d={mark} transform="translate(182 270)" fill="var(--g4)" />
-        <text x="225" y="285" fill="var(--fg)" fontWeight="500">
+        <path d={mark} transform="translate(116 241) scale(0.75)" fill="var(--g4)" />
+        <text x="148" y="254" fontSize="16" fontWeight="600" fill="var(--fg)">
           Audit report
         </text>
-        <g transform="translate(146 308)">
-          <image href="/agents/claude-code.svg" width="24" height="24" />
-          <path
-            stroke="#657881"
-            strokeDasharray="3 4"
-            strokeWidth="2"
-            d="M29 12H70M106 12H150M186 12H230"
-          />
-          <Portrait person={0} x={88} y={12} size={26} />
-          <Portrait person={1} x={168} y={12} size={26} />
-          <circle cx="236" cy="12" r="6" stroke="#49c070" strokeWidth="2" fill="#153221" />
-        </g>
+        <Label x={426} y={253} anchor="end">
+          merge commit
+        </Label>
+        <path d="M96 270H444" stroke={ink.edge} strokeWidth="1.25" />
+        <Row
+          y={296}
+          icon={<image href="/agents/claude-code.svg" x="114" y="-11" width="22" height="22" />}
+          name="Agent"
+          value="Claude Code session"
+        />
+        <Row
+          y={326}
+          icon={<Portrait person={1} x={125} y={0} size={20} />}
+          name="Review"
+          value="approved"
+        />
+        <Row
+          y={356}
+          icon={<circle cx="125" r="6" fill="#123722" stroke="#49be6f" strokeWidth="2" />}
+          name="Tests"
+          value="passed"
+        />
       </g>
     </svg>
   );

@@ -1,4 +1,4 @@
-import { developers, mark, SessionBubble } from './team-art';
+import { developers, ink, mark, SessionBubble, wire } from './team-art';
 import Image from 'next/image';
 import { LINKS } from '@/lib/content';
 import feature from './feature.module.css';
@@ -23,6 +23,19 @@ export function Collaboration() {
   );
 }
 
+const share = wire([
+  [90, 0],
+  [90, 62],
+  [150, 62],
+  [150, 98],
+]);
+const read = wire([
+  [390, 98],
+  [390, 62],
+  [450, 62],
+  [450, 0],
+]);
+
 function TeamHistory() {
   return (
     <figure
@@ -43,10 +56,12 @@ function TeamHistory() {
         ))}
       </div>
       <svg className={styles.graph} viewBox="0 0 540 232" fill="none" aria-hidden="true">
-        <g stroke="#617081" strokeWidth="1.75">
-          <path d="M90 0v32c0 44 60 13 60 66M270 0v98M450 0v32c0 44-60 13-60 66" />
-          <path className={styles.share} pathLength="1" d="M90 32c0 44 60 13 60 66" />
-          <path className={styles.read} pathLength="1" d="M390 98c0-53 60-22 60-66" />
+        <g stroke={ink.wire} strokeWidth="1.25">
+          <path d={share} />
+          <path d="M270 0V98" />
+          <path d={read} />
+          <path className={styles.share} pathLength="1" d={share} />
+          <path className={styles.read} pathLength="1" d={read} />
           {[90, 270, 450].map((x) => (
             <SessionBubble key={x} x={x} y={21} />
           ))}
@@ -85,45 +100,21 @@ function WisdomBar() {
   return (
     <g transform="translate(0 98)">
       <rect
-        x="14"
-        width="512"
+        x="90"
+        width="360"
         height="78"
-        rx="13"
-        fill="#111a20"
-        stroke="#32424a"
-        strokeWidth="1.5"
+        rx="6"
+        fill={ink.card}
+        stroke={ink.edge}
+        strokeWidth="1.25"
       />
       {[150, 270, 390].map((x) => (
         <circle key={x} cx={x} cy="0" r="4" fill="#9daaba" stroke="#111a20" strokeWidth="2" />
       ))}
-      <Contributions x={29} />
-      <Contributions x={511} mirrored />
       <path transform="translate(207 29) scale(1.2)" fill="var(--g4)" d={mark} />
       <text x="252" y="47" fontSize="23" fontWeight="600" letterSpacing="-0.6" fill="var(--fg)">
         wisdom
       </text>
-    </g>
-  );
-}
-
-function Contributions({ x, mirrored = false }: { x: number; mirrored?: boolean }) {
-  const rows = ['001003020', '020100001', '100020100', '003010030', '010002001'];
-  const shades = ['#1e2931', '#16392b', '#165434', '#207345'];
-  return (
-    <g transform={`translate(${x} 11) scale(${mirrored ? -1 : 1} 1)`}>
-      {rows.map((row, y) =>
-        Array.from(row, (level, col) => (
-          <rect
-            key={`${y}-${col}`}
-            x={col * 13}
-            y={y * 12}
-            width="9"
-            height="9"
-            rx="2"
-            fill={shades[Number(level)]}
-          />
-        )),
-      )}
     </g>
   );
 }

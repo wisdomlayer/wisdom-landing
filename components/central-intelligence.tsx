@@ -1,4 +1,4 @@
-import { Portrait, SessionBubble, mark } from './team-art';
+import { Label, Portrait, SessionBubble, ink, mark, wire } from './team-art';
 import feature from './feature.module.css';
 import styles from './team-art.module.css';
 
@@ -27,82 +27,97 @@ export function CentralIntelligence() {
   );
 }
 
+const sources = [90, 270, 450];
+const derived = ['Intent', 'Preferences', 'Policies'];
+
 function PolicyFlow() {
   return (
     <svg
       className={styles.art}
-      viewBox="0 0 540 380"
+      viewBox="0 0 540 388"
       fill="none"
       textAnchor="middle"
       aria-hidden="true"
     >
-      <text x="270" y="22" fill="#d5dee8">
+      <Label x={270} y={16}>
         Sessions linked to code
-      </text>
-      <path d="M15 84H525" stroke="#358750" strokeWidth="2" />
-      {Array.from({ length: 11 }, (_, i) => (
-        <circle
-          key={i}
-          cx={45 + i * 45}
-          cy="84"
-          r="5"
-          stroke="#369954"
-          strokeWidth="2"
-          fill="var(--bg)"
-        />
-      ))}
-      {[90, 270, 450].map((x, i) => {
-        const port = 210 + i * 60;
-        const path = `M${x} 84 C${x} 121 ${port} 103 ${port} 144`;
+      </Label>
+      <g className={styles.history}>
+        <path d="M0 84H540" stroke="#358750" strokeWidth="2" />
+        {Array.from({ length: 11 }, (_, i) => (
+          <circle
+            key={i}
+            cx={45 + i * 45}
+            cy="84"
+            r="5"
+            stroke="#369954"
+            strokeWidth="2"
+            fill="var(--bg)"
+          />
+        ))}
+      </g>
+      {sources.map((x, i) => {
+        const path = wire([
+          [x, 93],
+          [x, 120],
+          [210 + i * 60, 120],
+          [210 + i * 60, 150],
+        ]);
         return (
           <g key={x}>
-            <path d={`M${x} 50V84`} stroke="#9076b4" strokeWidth="2" />
-            <SessionBubble x={x} y={48} />
-            <path d={path} stroke="#416951" strokeWidth="2" />
+            <path d={`M${x} 52V84`} stroke="#7d68a0" strokeWidth="1.25" />
+            <SessionBubble x={x} y={46} />
+            <path d={path} stroke={ink.wire} strokeWidth="1.25" />
             <path d={path} pathLength="1" className={`${styles.travel} ${styles.collect}`} />
             <circle cx={x} cy="84" r="9" stroke="#36aa59" strokeWidth="2" fill="var(--bg)" />
             <rect x={x - 3} y="81" width="6" height="6" fill="var(--g4)" />
           </g>
         );
       })}
-      <g>
-        <rect
-          x="30"
-          y="144"
-          width="480"
-          height="106"
-          rx="13"
-          fill="#111a20"
-          stroke="#32424a"
-          strokeWidth="1.5"
-        />
-        <path d={mark} transform="translate(116 161) scale(1.2)" fill="var(--g4)" />
-        <text x="292" y="178" fontSize="22" fontWeight="600" fill="var(--fg)">
-          Central intelligence
-        </text>
-        <path d="M31 196H509V237Q509 249 497 249H43Q31 249 31 237Z" fill="#1c192c" />
-        <path d="M30 196H510" stroke="#44385a" strokeWidth="1.5" />
-        <g className={styles.policy} fill="#d4b7ff">
-          <text x="100" y="229">
-            Intent
+
+      <rect
+        x="30"
+        y="150"
+        width="480"
+        height="108"
+        rx="6"
+        fill={ink.card}
+        stroke={ink.edge}
+        strokeWidth="1.25"
+      />
+      {[210, 270, 330].map((x) => (
+        <circle key={x} cx={x} cy="150" r="3.5" fill="#9daaba" stroke={ink.card} strokeWidth="2" />
+      ))}
+      <path d={mark} transform="translate(52 170) scale(0.9)" fill="var(--g4)" />
+      <text x="90" y="183" textAnchor="start" fontSize="19" fontWeight="600" fill="var(--fg)">
+        Central intelligence
+      </text>
+      <Label x={490} y={182} anchor="end">
+        wisdom
+      </Label>
+      <path d="M31 202H509V252Q509 257 504 257H36Q31 257 31 252Z" fill="#15131f" />
+      <path d="M30 202H510M190 214V246M350 214V246" stroke="#3a3150" strokeWidth="1.25" />
+      <g className={styles.policy} fill="#d4b7ff" fontSize="17">
+        {derived.map((name, i) => (
+          <text key={name} x={110 + i * 160} y="236">
+            {name}
           </text>
-          <text x="264" y="229">
-            Preferences
-          </text>
-          <text x="435" y="229">
-            Policies
-          </text>
-          <path d="M169 210V236M360 210V236" stroke="#594772" strokeWidth="1.5" />
-        </g>
+        ))}
       </g>
+
       {([0, 1, 2] as const).map((person) => {
-        const x = 90 + person * 180;
-        const path = `M270 251 C270 280 ${x} 260 ${x} 302`;
+        const x = sources[person];
+        const path = wire([
+          [270, 258],
+          [270, 282],
+          [x, 282],
+          [x, 306],
+        ]);
         return (
           <g key={person}>
-            <path d={path} stroke="#66567f" strokeWidth="2" />
+            <path d={path} stroke={ink.wire} strokeWidth="1.25" />
             <path d={path} className={`${styles.travel} ${styles.distribute}`} pathLength="1" />
-            <Portrait person={person} x={x} y={334} size={60} withAgent />
+            <Portrait person={person} x={x} y={340} size={56} withAgent />
           </g>
         );
       })}
