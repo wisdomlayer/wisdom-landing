@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const noSideScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -53,31 +53,114 @@ test('the walkthrough is an MP4 that plays muted and stays paused once paused, a
     .toBeGreaterThan(60);
 });
 
-test('features: one wheel notch moves one feature, clips draw, skip jumps past', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  const section = page.locator('#features');
-  const on = () => page.locator('.feat.on h2').textContent();
-  await page.evaluate(() => {
-    const s = document.getElementById('features')!;
-    scrollTo({ top: s.offsetTop + 10, behavior: 'instant' });
-  });
-  await expect.poll(on).toContain('Work as usual.');
-  await expect(page.locator('.feat.on .clip svg')).toHaveCount(1);
-  await page.mouse.move(700, 450);
-  await page.mouse.wheel(0, 100);
-  await expect.poll(on).toContain('Two moves read');
-  await page.getByRole('button', { name: 'Skip features' }).click();
-  await expect
-    .poll(() =>
-      section.evaluate((s: HTMLElement) => scrollY >= s.offsetTop + s.offsetHeight - innerHeight),
-    )
-    .toBe(true);
+test('the shared history diagram follows the demo', async ({ page }) => {
+  await page.goto('/#features');
+  const section = page.locator('#collaboration-content');
+  await expect(section).toBeInViewport();
+  const diagram = section.getByRole('figure', { name: /three developers/i });
+  for (const agent of ['Claude Code', 'Codex', 'Pi']) {
+    await expect(diagram.getByText(agent, { exact: true })).toBeVisible();
+  }
+  await expect(diagram.locator('figcaption')).toHaveText('Shared commits + sessions');
+  await expect(section.getByRole('link')).toHaveAttribute('href', /team\/how-sharing-works\/$/);
+  await expect(page.locator('main > .hero + #features + #start')).toHaveCount(1);
 });
 
-test('phones get a static page: poster with native controls, flat board, every feature listed', async ({
+test('features settle under the nav and advance without moving the controls', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const section = page.locator('#features');
+  await section.evaluate((el) =>
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - 520, behavior: 'instant' }),
+  );
+  await page.mouse.wheel(0, 300);
+  const nav = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
+  await expect.poll(async () => Math.abs((await section.boundingBox())!.y - nav)).toBeLessThan(2);
+  const team = page.getByRole('button', { name: 'Collaboration' });
+  const intelligence = page.getByRole('button', { name: 'Central intelligence' });
+  await expect(team).toHaveAttribute('aria-current', 'step');
+  const row = await intelligence.boundingBox();
+  const timer = page.getByRole('button', { name: 'Pause slideshow' }).locator('circle').last();
+  await timer.evaluate((el) =>
+    el.dispatchEvent(new AnimationEvent('animationend', { bubbles: true, elapsedTime: 0 })),
+  );
+  await expect(team).toHaveAttribute('aria-current', 'step');
+  await expect(intelligence).toHaveAttribute('aria-current', 'step', { timeout: 9000 });
+  await expect(page.locator('#collaboration-content')).toBeHidden();
+  expect(await intelligence.boundingBox()).toEqual(row);
+  await page.getByRole('button', { name: 'Pause slideshow' }).click();
+  await page.getByRole('button', { name: 'Previous feature' }).click();
+  await expect(team).toHaveAttribute('aria-current', 'step');
+  await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeVisible();
+  await page.mouse.wheel(0, 950);
+  await expect(page.locator('#start')).toBeInViewport();
+  await expect(team).toHaveAttribute('aria-current', 'step');
+});
+
+test('a feature link opens the requested slide and manual controls work', async ({ page }) => {
+  await page.goto('/#code-review');
+  const review = page.locator('#code-review-content');
+  await expect(review.getByRole('heading')).toBeInViewport();
+  await expect(review.getByRole('figure')).toHaveAccessibleName(
+    /agent session and the code changes against the team.*intent and policies/i,
+  );
+  await expect(review.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
+    'href',
+    '#talk',
+  );
+  await page.getByRole('button', { name: 'Collaboration' }).press('Enter');
+  await expect(review).toBeHidden();
+  await expect(page).toHaveURL(/#collaboration$/);
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  const intelligence = page.locator('#central-intelligence-content');
+  await expect(intelligence.getByRole('figure')).toHaveAccessibleName(
+    /sessions linked to code changes to understand intent, identify team preferences and create policies/,
+  );
+  await expect(intelligence.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
+    'href',
+    '#talk',
+  );
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  await expect(review).toBeVisible();
+  await page.goto('/#collaboration');
+  await expect(page.locator('#collaboration-content h2')).toBeInViewport();
+});
+
+test('governance follows review, then onboarding wraps back to collaboration', async ({ page }) => {
+  await page.goto('/#code-review');
+  const review = page.getByRole('button', { name: 'Code review' });
+  await expect(review).toHaveAttribute('aria-current', 'step');
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  const governance = page.locator('#governance-content');
+  await expect(page).toHaveURL(/#governance$/);
+  await expect(governance.getByRole('figure')).toHaveAccessibleName(
+    /agent session, review and approval/,
+  );
+  await expect(governance.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
+    'href',
+    '#talk',
+  );
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  const onboarding = page.locator('#onboarding-content');
+  await expect(page).toHaveURL(/#onboarding$/);
+  await expect(onboarding.getByRole('figure')).toHaveAccessibleName(
+    /new teammate.*original Claude Code session/i,
+  );
+  await expect(onboarding.getByRole('link')).toHaveAttribute(
+    'href',
+    /guides\/agents-read-sessions\/#what-to-ask$/,
+  );
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  await expect(page.getByRole('button', { name: 'Collaboration' })).toHaveAttribute(
+    'aria-current',
+    'step',
+  );
+  await page.getByRole('button', { name: 'Previous feature' }).click();
+  await expect(onboarding).toBeVisible();
+});
+
+test('phones get a static page: poster with native controls, flat board, all five diagrams', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -89,7 +172,14 @@ test('phones get a static page: poster with native controls, flat board, every f
   expect(await page.locator('.board').evaluate((b) => getComputedStyle(b).transform)).not.toContain(
     'matrix3d',
   );
-  await expect(page.locator('.feat.on')).toHaveCount(8);
+  await expect(page.getByRole('button', { name: 'Next feature' })).toBeHidden();
+  const diagrams = page.locator('#features figure');
+  await expect(diagrams).toHaveCount(5);
+  for (const diagram of await diagrams.all()) {
+    await diagram.scrollIntoViewIfNeeded();
+    await expect(diagram).toBeInViewport({ ratio: 1 });
+  }
+  expect(await noSideScroll(page)).toBe(true);
 });
 
 test('reduced motion: nothing plays on its own', async ({ browser }) => {
@@ -103,5 +193,8 @@ test('reduced motion: nothing plays on its own', async ({ browser }) => {
   await video.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await page.locator('#features').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Pause slideshow' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Next feature' })).toBeVisible();
   await context.close();
 });

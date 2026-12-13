@@ -2,8 +2,6 @@ import { useSyncExternalStore } from 'react';
 
 /** Phones get a static page: no animation, no board interaction. */
 export const PHONE = '(max-width:700px)';
-/** Features stack as a plain list below this width. */
-export const STACKED = '(max-width:860px)';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 export const isPhone = () => matchMedia(PHONE).matches;
