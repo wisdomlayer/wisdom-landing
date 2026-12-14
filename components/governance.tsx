@@ -8,11 +8,11 @@ export function Governance() {
     <>
       <div className={feature.copy}>
         <h2>
-          An audit trail <em>for agent work.</em>
+          Agents write the code. <em>Your team answers for it.</em>
         </h2>
         <p className={feature.detail}>
-          Trace a merged change back to the agent that made it and the people who reviewed and
-          approved it.
+          Every merged change keeps an audit trail: the agent that wrote it, the person who asked
+          for it and the reviewer who approved it.
         </p>
         <a href="#talk">
           Planned for Enterprise · Talk to us <span aria-hidden="true">↓</span>

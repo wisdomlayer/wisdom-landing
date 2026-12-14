@@ -7,11 +7,11 @@ export function CentralIntelligence() {
     <>
       <div className={feature.copy}>
         <h2>
-          Keep code consistent <em>across agents.</em>
+          Decide once. <em>Every agent follows.</em>
         </h2>
         <p className={feature.detail}>
-          Wisdom learns from the sessions behind your commits and turns recurring decisions into
-          policies every agent can follow.
+          Wisdom learns your team’s decisions from the sessions behind your commits, and gives them
+          to every agent before it starts.
         </p>
         <a href="#talk">
           Planned for Enterprise · Talk to us <span aria-hidden="true">↓</span>

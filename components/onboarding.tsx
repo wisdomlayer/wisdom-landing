@@ -8,11 +8,11 @@ export function Onboarding() {
     <>
       <div className={feature.copy}>
         <h2>
-          Understand the <em>code you inherit.</em>
+          Nobody has to <em>remember why.</em>
         </h2>
         <p className={feature.detail}>
-          New teammates can ask their agent why a change was made and trace the answer to the
-          original session.
+          New teammates ask their agent why the code looks the way it does, and get the answer from
+          the session where it was decided.
         </p>
         <a href={`${LINKS.docs}/guides/agents-read-sessions/#what-to-ask`}>
           See what to ask your agent <span aria-hidden="true">↗</span>

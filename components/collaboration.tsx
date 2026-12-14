@@ -12,7 +12,8 @@ export function Collaboration() {
           Your team’s <em>shared intelligence.</em>
         </h2>
         <p className={feature.detail}>
-          Wisdom keeps your team’s agent sessions in one place, linked to the code they shaped.
+          Every session your team runs in Claude Code, Codex or Pi lands in one shared history, tied
+          to the commit it produced.
         </p>
         <a href={`${LINKS.docs}/team/how-sharing-works/`}>
           How team sharing works <span aria-hidden="true">↗</span>

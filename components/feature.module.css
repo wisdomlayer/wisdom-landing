@@ -79,7 +79,13 @@
 .controls button:hover {
   color: var(--fg);
 }
+/* The controls hang below the list, so the list itself centres against the slide. */
+.side {
+  position: relative;
+}
 .controls {
+  position: absolute;
+  top: 100%;
   display: flex;
   white-space: nowrap;
   align-items: center;
@@ -123,6 +129,8 @@
 
 .panel {
   --gap: calc(26px * var(--z));
+  /* text and diagram share one column, so their left edges line up */
+  --column: min(92%, calc(540px * var(--z)), max(360px, 61svh));
   display: grid;
   grid-template-rows: auto auto;
   min-width: 0;
@@ -147,6 +155,10 @@
 .mobileLabel {
   display: none;
 }
+.copy {
+  width: var(--column);
+  margin-inline: auto;
+}
 .copy h2 {
   font-size: calc(clamp(26px, 2.55vw, 38px) * var(--z));
   line-height: 1.16;
@@ -156,6 +168,7 @@
   text-wrap: balance;
 }
 .copy em {
+  display: block;
   font-style: normal;
   color: var(--g4);
 }
@@ -181,10 +194,10 @@
 }
 .art {
   container-type: inline-size;
-  width: min(92%, calc(540px * var(--z)), max(360px, 61svh));
+  width: var(--column);
   text-align: center;
   margin: var(--gap) auto 0;
-  padding-block: min(3.5svh, calc(36px * var(--z)));
+  padding-block: min(2.5svh, calc(24px * var(--z)));
   align-self: center;
 }
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
@@ -298,11 +311,11 @@
     font-weight: 500;
     margin: 0 0 12px;
   }
+  .copy {
+    width: auto;
+  }
   .copy h2 {
     font-size: clamp(24px, 6.9vw, 34px);
-  }
-  .copy em {
-    display: block;
   }
   .detail {
     font-size: 15px;

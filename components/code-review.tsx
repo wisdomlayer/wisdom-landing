@@ -7,11 +7,11 @@ export function CodeReview() {
     <>
       <div className={feature.copy}>
         <h2>
-          Review against <em>team standards.</em>
+          Review the work, <em>not just the diff.</em>
         </h2>
         <p className={feature.detail}>
-          Check the code and the agent’s actions against your team’s policies and the intent behind
-          them.
+          Each change is checked together with the session that produced it, against your team’s
+          policies and the intent behind them.
         </p>
         <a href="#talk">
           Planned for Enterprise · Talk to us <span aria-hidden="true">↓</span>
