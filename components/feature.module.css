@@ -272,8 +272,14 @@
   .frame {
     padding-block: 24px;
   }
+  .panel {
+    --gap: 14px;
+  }
+  .detail {
+    font-size: 15px;
+  }
   .art {
-    padding-block: 18px;
+    padding-block: 8px;
   }
 }
 @media (max-width: 860px) {
