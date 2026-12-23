@@ -4,10 +4,9 @@ The Wisdom landing page: a Next.js app that renders to one static page.
 
 - **Hero:** a tilted contribution board with "wisdom" written in it, and the walkthrough film as an MP4.
 - **Collaboration** shows how Wisdom links sessions from three different coding agents to one shared commit history.
-- **Central intelligence** previews how Wisdom will use sessions linked to commits to understand intent, identify team preferences and create policies for agents.
-- **Code review** previews how reviewers can check code changes and recorded agent actions against team policies and their intent.
-- **Governance** previews the planned Enterprise audit report linking a merged change to its agent session, review and approval.
-- **Onboarding** follows a new teammate’s question back to the shared session that explains a decision.
+- **Past decisions** traces a question about old code back to the session where it was decided. This is in open-source Wisdom.
+- **Code review** shows a reviewer reading the agent session and the code together. Wisdom Enterprise.
+- **Governance** previews how a team's decisions will become policies and skills for its agents. Planned for Enterprise, not built yet.
 - **Footer:** the wordmark, with the bot as its "o".
 
 ## Run
@@ -67,12 +66,11 @@ components/
   hero-film.tsx           the MP4 under a plain video bar (play, progress, time, full screen); plays only on screen
   feature-slides.tsx      feature playback, scrolling, controls and deep links
   feature.module.css      layout and typography shared by the slides
+  team-art.tsx            portraits, labels and the Wisdom mark shared by the slides
   collaboration.tsx       shared history diagram
-  team-art.tsx            pixel portraits, agent badges and Wisdom mark shared by the slides
-  central-intelligence.tsx     team standards shared across agents
-  code-review.tsx         team standards applied to both the session and the diff
-  governance.tsx          audit trail for a merged change
-  onboarding.tsx          a new teammate finds an earlier decision
+  past-decisions.tsx      a question about old code, traced to its original session
+  code-review.tsx         the session and the diff, reviewed together
+  governance.tsx          decisions become policies and skills, kept up to date
   talk.tsx                "Talk to us": the next 12 weeks as a contribution graph; a day opens the booking page on it
   footer.tsx              links, wordmark, social icons
   footer-bot.tsx          the bot's eyes follow the pointer
@@ -94,10 +92,10 @@ scripts/
   - The board is flat, showing just the word.
   - Nothing animates.
   - The walkthrough shows its poster with native controls.
-- **Screens up to 860px wide** show all five features in a vertical list.
+- **Screens up to 860px wide** show all four features in a vertical list.
 - **Reduced motion** keeps the desktop layout, but nothing plays on its own.
 - **Big screens:**
   - `--z` grows past 1 from about a 1600×1000 window, by the smaller of width and height, up to 2.
   - The board scales with its own perspective, so the tilt looks the same at every size.
-- **Feature slides** advance every five seconds while in view on desktop. Scrolling into the section briefly aligns it below the header. The slide index stays in place as slides change. Select a title, use the previous and next buttons, or pause the timer. Link directly to `#collaboration`, `#central-intelligence`, `#code-review`, `#governance` or `#onboarding`.
+- **Feature slides** advance every nine seconds while in view on desktop. Scrolling into the section briefly aligns it below the header. The slide index stays in place as slides change. Select a title, use the previous and next buttons, or pause the timer. Link directly to `#collaboration`, `#past-decisions`, `#code-review` or `#governance`.
 - **Fira Code** is self-hosted through `next/font`.
