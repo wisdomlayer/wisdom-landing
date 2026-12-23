@@ -1,0 +1,329 @@
+.track {
+  --row: calc(48px * var(--z));
+  position: relative;
+}
+.frame {
+  min-height: calc(100svh - var(--nav));
+  padding-block: calc(44px * var(--z));
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.tree::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--row) / 2) auto calc(var(--row) / 2) 0.63em;
+  width: 2px;
+  background: var(--line);
+}
+.tree button,
+.tree a {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.4em 4ch 1fr;
+  gap: 1em;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  height: var(--row);
+  background: none;
+  border: 0;
+  color: #97a2af;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tree button::before,
+.tree a::before {
+  content: '';
+  z-index: 1;
+  justify-self: center;
+  width: 0.82em;
+  height: 0.82em;
+  box-sizing: border-box;
+  border: 2px solid #495566;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.tree button[aria-current] {
+  color: var(--fg);
+  font-weight: 600;
+}
+.tree button[aria-current]::before {
+  background: var(--team);
+  border-color: var(--team);
+  box-shadow: 0 0 0 0.28em #a371f72b;
+}
+.number {
+  color: var(--faint);
+  font-size: 0.88em;
+}
+.tree button[aria-current] .number {
+  color: #c8a6ff;
+}
+.tree a .number {
+  color: var(--head);
+}
+.tree a::before {
+  border-color: #25686e;
+}
+.tree a:hover,
+.tree button:hover,
+.controls button:hover {
+  color: var(--fg);
+}
+/* The controls hang below the list, so the list itself centres against the slide. */
+.side {
+  position: relative;
+}
+.controls {
+  position: absolute;
+  top: 100%;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--muted);
+  margin-top: 1.65em;
+  font-size: calc(13px * var(--z));
+}
+.controls button {
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: #b9c5cf;
+  padding: 0.42em 0.86em;
+}
+.controls button:hover {
+  border-color: var(--muted);
+}
+.controls .clock {
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 2.75em;
+}
+.clock svg {
+  display: block;
+}
+.timer {
+  stroke-dasharray: 1;
+  animation: progress 5s linear forwards;
+}
+@keyframes progress {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.panel {
+  --gap: calc(26px * var(--z));
+  /* text and diagram share one column, so their left edges line up */
+  --column: min(92%, calc(540px * var(--z)), max(360px, 61svh));
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+}
+.slide {
+  grid-area: 1/1/3/2;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  position: relative;
+}
+.slide[data-active='false'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+}
+.anchor {
+  position: absolute;
+  top: 50%;
+  scroll-margin-top: calc((100svh + var(--nav)) / 2);
+}
+.mobileLabel {
+  display: none;
+}
+.copy {
+  width: var(--column);
+  margin-inline: auto;
+}
+.copy h2 {
+  font-size: calc(clamp(26px, 2.55vw, 38px) * var(--z));
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  margin: 0;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.copy em {
+  display: block;
+  font-style: normal;
+  color: var(--g4);
+}
+.detail {
+  margin: 0.85em 0 0.65em;
+  color: #c9d1d9;
+  font-size: calc(16px * var(--z));
+  text-wrap: balance;
+}
+.copy a {
+  text-decoration: none;
+  color: #aab5c0;
+  font-size: calc(14px * var(--z));
+}
+.copy a span,
+.copy a:hover {
+  color: var(--g4);
+}
+@media (max-width: 370px) {
+  .copy a[href='#talk'] {
+    font-size: 12px;
+  }
+}
+.art {
+  container-type: inline-size;
+  width: var(--column);
+  text-align: center;
+  margin: var(--gap) auto 0;
+  padding-block: min(2.5svh, calc(24px * var(--z)));
+  align-self: center;
+}
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .tree button,
+  .tree button::before,
+  .tree .number {
+    transition:
+      color 0.35s,
+      border-color 0.35s,
+      background 0.35s,
+      box-shadow 0.35s;
+  }
+  .slide {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      visibility 0.5s;
+  }
+  .slide[data-active='false'] * {
+    pointer-events: none;
+  }
+  .slide[data-active='false'] .art * {
+    animation-name: none;
+  }
+  .track[data-playing='true'] {
+    --play: running;
+  }
+  @supports (animation-timeline: view()) {
+    .track {
+      view-timeline: --features block;
+    }
+    .frame {
+      transform-origin: 50% 100%;
+      animation: exit linear both;
+      animation-timeline: --features;
+      animation-range: exit 0% exit 45%;
+    }
+  }
+}
+@keyframes exit {
+  to {
+    opacity: 0;
+    transform: translateY(14vh) scale(0.86);
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1050px) {
+  .frame {
+    grid-template-columns: 29% minmax(0, 1fr);
+    gap: 5%;
+  }
+  .controls {
+    font-size: 12px;
+    gap: 0.6em;
+  }
+  .controls button:not(.clock) {
+    padding-inline: 0.62em;
+  }
+  .tree {
+    font-size: 14px;
+  }
+  .tree button,
+  .tree a {
+    grid-template-columns: 1.4em 2.6ch 1fr;
+    gap: 0.65em;
+  }
+  .tree a .number {
+    letter-spacing: -0.05em;
+  }
+}
+@media (max-height: 700px) and (min-width: 861px) {
+  .frame {
+    padding-block: 24px;
+  }
+  .art {
+    padding-block: 18px;
+  }
+}
+@media (max-width: 860px) {
+  .side {
+    display: none;
+  }
+  .anchor {
+    top: 0;
+    scroll-margin-top: var(--nav);
+  }
+  .frame {
+    display: block;
+    min-height: auto;
+    padding-block: 16px 100px;
+  }
+  .panel {
+    display: block;
+    max-width: 500px;
+    margin: auto;
+  }
+  .slide,
+  .slide[data-active='false'] {
+    display: block;
+    position: relative;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .slide + .slide {
+    margin-top: 80px;
+  }
+  .mobileLabel {
+    display: block;
+    color: #c8a6ff;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  .copy {
+    width: auto;
+  }
+  .copy h2 {
+    font-size: clamp(24px, 6.9vw, 34px);
+  }
+  .detail {
+    font-size: 15px;
+    margin: 1em 0;
+  }
+  .art {
+    width: 100%;
+    padding: 0;
+    margin-top: clamp(24px, 8vw, 40px);
+  }
+}

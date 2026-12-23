@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# private notes and drafts, never committed
+/private/
+
 # Local verification
 /.npm-cache/
 /test-results/

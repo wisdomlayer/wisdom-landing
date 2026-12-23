@@ -1,5 +1,4 @@
-/* Wisdom landing. Sizes scale with --z (page, set in app/layout.tsx), --k (board, components/board.tsx)
-   and --s (the feature section). Phones (max-width:700px) get a static page. */
+/* Page sizes scale with --z and the contribution board with --k. */
 :root {
   --bg: #0d1117;
   --panel: #161b22;
@@ -14,9 +13,7 @@
   --g2: #006d32;
   --g3: #26a641;
   --g4: #39d353;
-  --hash: #d29922;
   --head: #39c5cf;
-  --branch: #3fb950;
   --team: #a371f7;
   --z: 1;
   --nav: calc(56px * var(--z));
@@ -276,7 +273,6 @@ main a,
 main button,
 .cmd,
 .film,
-.clip,
 .scrub {
   pointer-events: auto;
 }
@@ -500,65 +496,8 @@ h1 em {
   transform: translateX(3px);
 }
 
-/* features: a short commit tree beside one feature at a time, a slideshow on its own clock; one
-   screen tall, and the page holds still a moment when it lines up under the nav */
-.features {
-  --s: 0.9;
-  --f: calc(var(--s) * var(--z));
-  position: relative;
-}
-.pin {
-  height: calc(100vh - var(--nav));
-  overflow: hidden;
-}
-.pinin {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  max-width: calc(1680px * var(--f));
-  display: grid;
-  grid-template-columns: calc(440px * var(--f)) minmax(0, 1fr);
-  gap: calc(56px * var(--f));
-  align-items: center;
-}
-.side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-/* prev / next under the tree: step the slideshow by hand */
-.stepper {
-  display: flex;
-  align-items: center;
-  gap: calc(12px * var(--f));
-  margin-top: calc(22px * var(--f));
-  padding-left: calc(6px * var(--f));
-}
-.stepper .step {
-  font: inherit;
-  font-size: calc(13px * var(--f));
-  color: var(--muted);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: calc(6px * var(--f)) calc(14px * var(--f));
-  cursor: pointer;
-  pointer-events: auto;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-.stepper .step:hover,
-.stepper .step:focus-visible {
-  color: var(--fg);
-  border-color: var(--muted);
-}
-.stepper .count {
-  min-width: 4ch;
-  text-align: center;
-  font-size: calc(12px * var(--f));
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+#features {
+  scroll-margin-top: calc(var(--nav) + 12px);
 }
 .totop {
   position: fixed;
@@ -603,274 +542,9 @@ h1 em {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.tree {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: calc(13px * var(--f));
-}
-.row {
-  display: grid;
-  grid-template-columns: calc(44px * var(--f)) auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: calc(10px * var(--f));
-  height: calc(34px * var(--f));
-  color: var(--faint);
-  transition: color 0.35s;
-}
-.row.c {
-  cursor: pointer;
-}
-.row.c:hover {
-  color: var(--muted);
-}
-.row.done {
-  color: #8b949e;
-}
-.row.on {
-  color: var(--fg);
-}
-.row .hash {
-  opacity: 0.6;
-  transition:
-    color 0.35s,
-    opacity 0.35s;
-}
-.row.on .hash {
-  color: var(--hash);
-  opacity: 1;
-}
-.row .msg {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.row.on .msg {
-  font-weight: 600;
-}
-.g {
-  position: relative;
-  height: 100%;
-}
-.g::before {
-  content: '';
-  position: absolute;
-  left: calc(11px * var(--f));
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--line);
-}
-.row:first-child .g::before {
-  top: 50%;
-}
-.row:last-child .g::before {
-  bottom: 50%;
-}
-.row.t .g::after {
-  content: '';
-  position: absolute;
-  left: calc(31px * var(--f));
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: #a371f766;
-}
-.g i {
-  position: absolute;
-  top: 50%;
-  left: calc(12px * var(--f));
-  width: calc(12px * var(--f));
-  height: calc(12px * var(--f));
-  margin: calc(-6px * var(--f)) 0 0 calc(-6px * var(--f));
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  background: var(--bg);
-  transition: all 0.35s;
-  z-index: 1;
-}
-.row.t .g i {
-  left: calc(32px * var(--f));
-}
-.row.done .g i {
-  border-color: var(--g2);
-}
-.row.t.done .g i {
-  border-color: #6e40c9;
-}
-.row.on .g i {
-  border-color: var(--g4);
-  background: var(--g4);
-  box-shadow: 0 0 0 4px #39d35326;
-}
-.row.t.on .g i {
-  border-color: var(--team);
-  background: var(--team);
-  box-shadow: 0 0 0 4px #a371f733;
-}
-.row.h {
-  cursor: pointer;
-}
-.row.h:hover {
-  color: var(--muted);
-}
-.row.h .hash {
-  color: var(--head);
-}
-.row.h .g i {
-  border-color: #39c5cf88;
-}
-.row .ref {
-  opacity: 0.6;
-}
-.row.x {
-  font-size: calc(12px * var(--f));
-}
-.row.x .g::before {
-  display: none;
-}
-.row.x svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(44px * var(--f));
-  height: 100%;
-  overflow: visible;
-}
-.row.x b {
-  color: var(--team);
-  font-weight: 500;
-}
-.panel {
-  position: relative;
-  height: 100%;
-}
-.feat {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-}
-.feat.on {
-  opacity: 1;
-  transform: none;
-}
-.feat:not(.on),
-.feat:not(.on) * {
-  pointer-events: none !important;
-}
-.feat h2,
 .start h2,
 .talk h2 {
   text-wrap: balance;
-}
-.feat h2 {
-  font-size: calc(clamp(26px, 2.8vw, 40px) * var(--f));
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-  margin: 0 0 calc(12px * var(--f));
-}
-.feat h2 em {
-  font-style: normal;
-  color: var(--g4);
-}
-/* the accent stays on one line where the panel is wide enough for every feature's */
-@media (min-width: 1100px) {
-  .feat h2 em {
-    white-space: nowrap;
-  }
-}
-.feat.t h2 em {
-  color: #c8a6ff;
-}
-.feat p {
-  color: #d0d7de;
-  font-size: calc(17px * var(--f));
-  font-weight: 500;
-  line-height: 1.7;
-  max-width: 60ch;
-  margin: 0 0 calc(24px * var(--f));
-}
-.feat p b {
-  color: var(--fg);
-}
-.feat p code {
-  color: var(--fg);
-  background: var(--panel);
-  border: 1px solid var(--line2);
-  border-radius: 5px;
-  padding: 1px 6px;
-  font-size: 0.92em;
-}
-.clip {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  width: min(100%, calc(60vh * var(--s) * var(--ar, 1.78)));
-}
-.clip svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.checks {
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 0;
-  display: grid;
-  gap: calc(14px * var(--f));
-}
-.checks li {
-  display: grid;
-  grid-template-columns: calc(44px * var(--f)) 1fr;
-  color: #d0d7de;
-  font-size: calc(17px * var(--f));
-  font-weight: 500;
-}
-.checks li::before {
-  content: '[x]';
-  color: var(--g3);
-}
-.checks li b {
-  color: var(--fg);
-}
-@media (max-width: 860px) {
-  .features {
-    height: auto;
-  }
-  .pin {
-    position: static;
-    height: auto;
-    overflow: visible;
-  }
-  .pinin {
-    display: block;
-    height: auto;
-    padding: 24px 16px 0;
-  }
-  .tree,
-  .stepper {
-    display: none;
-  }
-  .panel {
-    height: auto;
-  }
-  .feat {
-    position: static;
-    opacity: 1;
-    transform: none;
-    margin-bottom: 72px;
-  }
-  .clip {
-    width: 100%;
-  }
 }
 @media (max-width: 600px) {
   .wrap {
@@ -896,13 +570,9 @@ h1 em {
   .lede {
     font-size: 15px;
   }
-  .feat p,
-  .checks li {
-    font-size: 15.5px;
-  }
 }
 
-/* HEAD: the tip of the features' tree, centered: the commands to start, and team mode's one more */
+/* Setup */
 .start {
   scroll-margin-top: calc(var(--nav) + 24px);
   padding: 0 0 calc(40px * var(--z));
@@ -1102,33 +772,13 @@ h1 em {
   }
 }
 
-/* features -> HEAD: as the pinned features scroll away they zoom out and fade, and HEAD zooms in from
-   a little smaller, so the two read as one move. The features shrink toward their bottom edge and drift
-   down as they go, toward HEAD, so no empty band opens between them. Scroll-driven: it follows the scroll exactly, no JS.
-   --features is the features section's view timeline; its "exit" starts the moment the pin lets go.
-   Phones, reduced motion and browsers without scroll timelines get the plain layout. */
 @supports (animation-timeline: view()) {
   @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-    .features {
-      view-timeline: --features block;
-    }
-    .pinin {
-      transform-origin: 50% 100%;
-      animation: zoom-away linear both;
-      animation-timeline: --features;
-      animation-range: exit 0% exit 45%;
-    }
     .start .wrap {
       animation: zoom-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
-  }
-}
-@keyframes zoom-away {
-  to {
-    opacity: 0;
-    transform: translateY(14vh) scale(0.86);
   }
 }
 @keyframes zoom-in {
@@ -1593,21 +1243,6 @@ footer {
   }
   .scrub {
     display: none;
-  }
-  .feat {
-    text-align: center;
-    align-items: center;
-  }
-  .feat p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .clip {
-    margin: 0 auto;
-  }
-  .checks {
-    justify-content: center;
-    text-align: left;
   }
   .fcols {
     text-align: center;

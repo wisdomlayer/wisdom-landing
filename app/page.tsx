@@ -1,6 +1,11 @@
 ﻿import { Board } from '@/components/board';
 import { Faq } from '@/components/faq';
-import { Features } from '@/components/features';
+import { Collaboration } from '@/components/collaboration';
+import { CentralIntelligence } from '@/components/central-intelligence';
+import { FeatureSlides } from '@/components/feature-slides';
+import { CodeReview } from '@/components/code-review';
+import { Governance } from '@/components/governance';
+import { Onboarding } from '@/components/onboarding';
 import { Footer } from '@/components/footer';
 import { HeroFilm } from '@/components/hero-film';
 import { SetupPrompt } from '@/components/setup-prompt';
@@ -61,9 +66,19 @@ export default function Home() {
             <HeroFilm />
           </div>
         </section>
-        <Features />
-
-        {/* HEAD: the tip of the features' tree, and where you start */}
+        <FeatureSlides
+          slides={[
+            { id: 'collaboration', name: 'Collaboration', content: <Collaboration /> },
+            {
+              id: 'central-intelligence',
+              name: 'Central intelligence',
+              content: <CentralIntelligence />,
+            },
+            { id: 'code-review', name: 'Code review', content: <CodeReview /> },
+            { id: 'governance', name: 'Governance', content: <Governance /> },
+            { id: 'onboarding', name: 'Onboarding', content: <Onboarding /> },
+          ]}
+        />
         <section className="start" id="start" aria-labelledby="start-title">
           <div className="wrap">
             <p className="headref">
