@@ -1252,3 +1252,10 @@ footer {
     margin-right: auto;
   }
 }
+
+/* The film has native controls here; hidden before hydration, so the page never jumps. */
+@media (prefers-reduced-motion: reduce) {
+  .scrub {
+    display: none;
+  }
+}
