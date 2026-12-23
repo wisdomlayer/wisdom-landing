@@ -1,13 +1,12 @@
 ﻿import { Board } from '@/components/board';
 import { Faq } from '@/components/faq';
-import { Collaboration } from '@/components/collaboration';
-import { CentralIntelligence } from '@/components/central-intelligence';
-import { FeatureSlides } from '@/components/feature-slides';
 import { CodeReview } from '@/components/code-review';
+import { Collaboration } from '@/components/collaboration';
+import { FeatureSlides } from '@/components/feature-slides';
 import { Governance } from '@/components/governance';
-import { Onboarding } from '@/components/onboarding';
 import { Footer } from '@/components/footer';
 import { HeroFilm } from '@/components/hero-film';
+import { PastDecisions } from '@/components/past-decisions';
 import { SetupPrompt } from '@/components/setup-prompt';
 import { Talk } from '@/components/talk';
 import { ToTop } from '@/components/to-top';
@@ -69,14 +68,9 @@ export default function Home() {
         <FeatureSlides
           slides={[
             { id: 'collaboration', name: 'Collaboration', content: <Collaboration /> },
-            {
-              id: 'central-intelligence',
-              name: 'Central intelligence',
-              content: <CentralIntelligence />,
-            },
+            { id: 'past-decisions', name: 'Past decisions', content: <PastDecisions /> },
             { id: 'code-review', name: 'Code review', content: <CodeReview /> },
             { id: 'governance', name: 'Governance', content: <Governance /> },
-            { id: 'onboarding', name: 'Onboarding', content: <Onboarding /> },
           ]}
         />
         <section className="start" id="start" aria-labelledby="start-title">

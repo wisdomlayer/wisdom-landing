@@ -50,24 +50,7 @@ export const developers = [
   },
 ];
 
-// The newcomer appears only in Onboarding, separate from the original team.
-const newcomer = {
-  logo: '/agents/codex.png',
-  portrait: (
-    <>
-      <path fill="#c9b7eb" d="M0 0h20v20H0z" />
-      <path fill="#342539" d="M11 4V2h1V1h4v1h1v3h-2v2h1v7H4V6h1V5h2V4z" />
-      <path fill="#aa5843" d="M8 12h4v6H8z" />
-      <path fill="#de9268" d="M6 7h3V6h1v2h2v1h2v2h-1v2h-2v1H8v-1H6z" />
-      <path fill="#342539" d="M6 9h1v2H6zm4 0h1v2h-1z" />
-      <path fill="#ffe1a1" d="M13 11h1v2h-1z" />
-      <path fill="#73405c" d="M2 20v-3h2v-1h3v-1h1v1h4v-1h1v1h3v1h2v3z" />
-      <path fill="#e98e96" d="M5 16h2v-1h1v2h1v3H5zm7-1h1v1h2v4h-4v-3h1z" />
-    </>
-  ),
-};
-
-type Person = 0 | 1 | 2 | 'newcomer';
+type Person = 0 | 1 | 2;
 
 export function SessionBubble({ x, y }: { x: number; y: number }) {
   return (
@@ -96,7 +79,7 @@ export function Portrait({
   size: number;
   withAgent?: boolean;
 }) {
-  const { portrait, logo } = person === 'newcomer' ? newcomer : developers[person];
+  const { portrait, logo } = developers[person];
   return (
     <g transform={`translate(${x} ${y})`}>
       <circle r={size / 2 + 3} fill="var(--bg)" stroke="#475564" strokeWidth="1.4" />

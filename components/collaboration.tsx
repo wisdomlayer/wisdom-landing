@@ -9,11 +9,12 @@ export function Collaboration() {
     <>
       <div className={feature.copy}>
         <h2 id="collaboration-title">
-          Your team’s <em>shared intelligence.</em>
+          Every agent, <em>one shared history.</em>
         </h2>
         <p className={feature.detail}>
-          Every session your team runs in Claude Code, Codex or Pi lands in one shared history, tied
-          to the commit it produced.
+          When an agent session closes, the intent behind the code goes with it. Wisdom links each
+          session to its commit, so your whole team builds on the same history, whichever agent they
+          use.
         </p>
         <a href={`${LINKS.docs}/team/how-sharing-works/`}>
           How team sharing works <span aria-hidden="true">↗</span>

@@ -77,90 +77,63 @@ test('features settle under the nav and advance without moving the controls', as
   await page.mouse.wheel(0, 300);
   const nav = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
   await expect.poll(async () => Math.abs((await section.boundingBox())!.y - nav)).toBeLessThan(2);
-  const team = page.getByRole('button', { name: 'Collaboration' });
-  const intelligence = page.getByRole('button', { name: 'Central intelligence' });
-  await expect(team).toHaveAttribute('aria-current', 'step');
-  const row = await intelligence.boundingBox();
+  const ask = page.getByRole('button', { name: 'Collaboration' });
+  const past = page.getByRole('button', { name: 'Past decisions' });
+  await expect(ask).toHaveAttribute('aria-current', 'step');
+  const row = await past.boundingBox();
   const timer = page.getByRole('button', { name: 'Pause slideshow' }).locator('circle').last();
   await timer.evaluate((el) =>
     el.dispatchEvent(new AnimationEvent('animationend', { bubbles: true, elapsedTime: 0 })),
   );
-  await expect(team).toHaveAttribute('aria-current', 'step');
-  await expect(intelligence).toHaveAttribute('aria-current', 'step', { timeout: 9000 });
+  await expect(ask).toHaveAttribute('aria-current', 'step');
+  await expect(past).toHaveAttribute('aria-current', 'step', { timeout: 14000 });
   await expect(page.locator('#collaboration-content')).toBeHidden();
-  expect(await intelligence.boundingBox()).toEqual(row);
+  expect(await past.boundingBox()).toEqual(row);
   await page.getByRole('button', { name: 'Pause slideshow' }).click();
   await page.getByRole('button', { name: 'Previous feature' }).click();
-  await expect(team).toHaveAttribute('aria-current', 'step');
+  await expect(ask).toHaveAttribute('aria-current', 'step');
   await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeVisible();
   await page.mouse.wheel(0, 950);
   await expect(page.locator('#start')).toBeInViewport();
-  await expect(team).toHaveAttribute('aria-current', 'step');
+  await expect(ask).toHaveAttribute('aria-current', 'step');
 });
 
 test('a feature link opens the requested slide and manual controls work', async ({ page }) => {
   await page.goto('/#code-review');
+  const ask = page.locator('#collaboration-content');
   const review = page.locator('#code-review-content');
+  const governance = page.locator('#governance-content');
   await expect(review.getByRole('heading')).toBeInViewport();
   await expect(review.getByRole('figure')).toHaveAccessibleName(
-    /agent session and the code changes against the team.*intent and policies/i,
-  );
-  await expect(review.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
-    'href',
-    '#talk',
+    /agent session and the code changes against what was asked/,
   );
   await page.getByRole('button', { name: 'Collaboration' }).press('Enter');
   await expect(review).toBeHidden();
   await expect(page).toHaveURL(/#collaboration$/);
   await page.getByRole('button', { name: 'Next feature' }).click();
-  const intelligence = page.locator('#central-intelligence-content');
-  await expect(intelligence.getByRole('figure')).toHaveAccessibleName(
-    /sessions linked to code changes to understand intent, identify team preferences and create policies/,
-  );
-  await expect(intelligence.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
-    'href',
-    '#talk',
-  );
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  await expect(review).toBeVisible();
-  await page.goto('/#collaboration');
-  await expect(page.locator('#collaboration-content h2')).toBeInViewport();
-});
-
-test('governance follows review, then onboarding wraps back to collaboration', async ({ page }) => {
-  await page.goto('/#code-review');
-  const review = page.getByRole('button', { name: 'Code review' });
-  await expect(review).toHaveAttribute('aria-current', 'step');
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  const governance = page.locator('#governance-content');
-  await expect(page).toHaveURL(/#governance$/);
-  await expect(governance.getByRole('figure')).toHaveAccessibleName(
-    /agent session, review and approval/,
-  );
-  await expect(governance.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
-    'href',
-    '#talk',
-  );
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  const onboarding = page.locator('#onboarding-content');
-  await expect(page).toHaveURL(/#onboarding$/);
-  await expect(onboarding.getByRole('figure')).toHaveAccessibleName(
-    /new teammate.*original Claude Code session/i,
-  );
-  await expect(onboarding.getByRole('link')).toHaveAttribute(
+  const past = page.locator('#past-decisions-content');
+  await expect(past.getByRole('figure')).toHaveAccessibleName(/original session.*months ago/);
+  await expect(past.getByRole('link')).toHaveAttribute(
     'href',
     /guides\/agents-read-sessions\/#what-to-ask$/,
   );
   await page.getByRole('button', { name: 'Next feature' }).click();
-  await expect(page.getByRole('button', { name: 'Collaboration' })).toHaveAttribute(
-    'aria-current',
-    'step',
-  );
+  await expect(review).toBeVisible();
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  await expect(page).toHaveURL(/#governance$/);
+  await expect(governance.getByRole('figure')).toHaveAccessibleName(/become policies and skills/);
+  for (const section of [review, governance]) {
+    await expect(section.locator('a', { hasText: /Enterprise/ })).toHaveAttribute('href', '#talk');
+  }
+  await page.getByRole('button', { name: 'Next feature' }).click();
+  await expect(ask).toBeVisible();
   await page.getByRole('button', { name: 'Previous feature' }).click();
-  await expect(onboarding).toBeVisible();
+  await expect(governance).toBeVisible();
+  await page.goto('/#collaboration');
+  await expect(ask.locator('h2')).toBeInViewport();
 });
 
-test('phones get a static page: poster with native controls, flat board, all five diagrams', async ({
+test('phones get a static page: poster with native controls, flat board, all four diagrams', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -174,7 +147,7 @@ test('phones get a static page: poster with native controls, flat board, all fiv
   );
   await expect(page.getByRole('button', { name: 'Next feature' })).toBeHidden();
   const diagrams = page.locator('#features figure');
-  await expect(diagrams).toHaveCount(5);
+  await expect(diagrams).toHaveCount(4);
   for (const diagram of await diagrams.all()) {
     await diagram.scrollIntoViewIfNeeded();
     await expect(diagram).toBeInViewport({ ratio: 1 });

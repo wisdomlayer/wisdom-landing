@@ -7,19 +7,19 @@ export function CodeReview() {
     <>
       <div className={feature.copy}>
         <h2>
-          Review the work, <em>not just the diff.</em>
+          Review the why <em>before it merges.</em>
         </h2>
         <p className={feature.detail}>
-          Each change is checked together with the session that produced it, against your team’s
-          policies and the intent behind them.
+          Right now you ask an agent to reverse-engineer what a diff does and why. With Wisdom, it
+          gets the answer straight from the session that wrote the code.
         </p>
         <a href="#talk">
-          Planned for Enterprise · Talk to us <span aria-hidden="true">↓</span>
+          Wisdom Enterprise · Talk to us <span aria-hidden="true">↓</span>
         </a>
       </div>
       <figure
         className={feature.art}
-        aria-label="A reviewer checks both the agent session and the code changes against the team’s intent and policies."
+        aria-label="A reviewer checks both the agent session and the code changes against what was asked."
       >
         <ReviewTrace />
       </figure>
@@ -97,18 +97,18 @@ function ReviewTrace() {
   return (
     <svg className={styles.art} viewBox="0 0 540 388" fill="none" aria-hidden="true">
       <rect
-        x="105"
+        x="150"
         y="2"
-        width="330"
+        width="240"
         height="48"
         rx="6"
         fill={ink.card}
         stroke="#3d3452"
         strokeWidth="1.25"
       />
-      <path d={mark} transform="translate(128 19) scale(0.75)" fill="var(--g4)" />
-      <text x="162" y="33" fill="#d4b7ff" fontSize="18" fontWeight="500">
-        Team intent &amp; policies
+      <path d={mark} transform="translate(179 19) scale(0.75)" fill="var(--g4)" />
+      <text x="213" y="33" fill="#d4b7ff" fontSize="18" fontWeight="500">
+        What was asked
       </text>
       <g stroke={ink.wire} strokeWidth="1.25">
         <path d={toSession} />
@@ -212,8 +212,8 @@ function ReviewTrace() {
           stroke={ink.edge}
           strokeWidth="1.25"
         />
-        <Label x={112} y={364} anchor="start">
-          Policy check
+        <Label x={130} y={364} anchor="start">
+          Review
         </Label>
         <path d="M244 346V372" stroke={ink.edge} strokeWidth="1.25" />
         <Check x={270} label="Session" />

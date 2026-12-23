@@ -69,8 +69,7 @@ export function FeatureSlides({ slides }: { slides: Slide[] }) {
 
   useEffect(() => {
     function followLink() {
-      const hash = location.hash === '#central-harness' ? '#central-intelligence' : location.hash;
-      const index = slides.findIndex(({ id }) => hash === '#' + id);
+      const index = slides.findIndex(({ id }) => location.hash === '#' + id);
       if (index >= 0) setActive(index);
       else if (location.hash === '#features') setActive(0);
     }
@@ -203,9 +202,6 @@ export function FeatureSlides({ slides }: { slides: Slide[] }) {
               className={styles.slide}
             >
               <span id={id} className={styles.anchor} />
-              {id === 'central-intelligence' && (
-                <span id="central-harness" className={styles.anchor} />
-              )}
               <p className={styles.mobileLabel}>{name}</p>
               {content}
             </article>

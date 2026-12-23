@@ -3,16 +3,16 @@ import { Label, Portrait, SessionBubble, ink, mark, wire } from './team-art';
 import feature from './feature.module.css';
 import styles from './team-art.module.css';
 
-export function Onboarding() {
+export function PastDecisions() {
   return (
     <>
       <div className={feature.copy}>
         <h2>
-          Nobody has to <em>remember why.</em>
+          Code is cheap now. <em>The intent isn’t.</em>
         </h2>
         <p className={feature.detail}>
-          New teammates ask their agent why the code looks the way it does, and get the answer from
-          the session where it was decided.
+          An agent can rewrite the code in minutes, but it can’t guess why your team chose this way.
+          With Wisdom it can ask, and get the answer from the session where it was decided.
         </p>
         <a href={`${LINKS.docs}/guides/agents-read-sessions/#what-to-ask`}>
           See what to ask your agent <span aria-hidden="true">↗</span>
@@ -20,7 +20,7 @@ export function Onboarding() {
       </div>
       <figure
         className={feature.art}
-        aria-label="A new teammate asks Codex why the team chose an approach. Wisdom traces the change to a teammate’s original Claude Code session."
+        aria-label="A developer’s agent asks why the team chose this approach. Wisdom traces it back to the original session, where it was decided months ago."
       >
         <TeamHistory />
       </figure>
@@ -46,9 +46,9 @@ function TeamHistory() {
   return (
     <svg className={styles.art} viewBox="0 0 540 384" fill="none" aria-hidden="true">
       <Label x={450} y={18}>
-        New teammate
+        Today
       </Label>
-      <Portrait person="newcomer" x={450} y={76} size={70} withAgent />
+      <Portrait person={1} x={450} y={76} size={70} withAgent />
       <path
         d="M56 50H360Q366 50 366 56V68L378 76L366 84V96Q366 102 360 102H56Q50 102 50 96V56Q50 50 56 50Z"
         fill={ink.card}
@@ -82,6 +82,9 @@ function TeamHistory() {
       <rect x="86" y="172" width="8" height="8" fill="#c8a6ff" />
       <Label x={450} y={210} fill="#89c99a">
         head
+      </Label>
+      <Label x={90} y={150}>
+        Months ago
       </Label>
       <SessionBubble x={90} y={222} />
       <Portrait person={0} x={90} y={306} size={70} withAgent />

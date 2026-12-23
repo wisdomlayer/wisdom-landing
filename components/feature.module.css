@@ -116,7 +116,7 @@
 }
 .timer {
   stroke-dasharray: 1;
-  animation: progress 5s linear forwards;
+  animation: progress 9s linear forwards;
 }
 @keyframes progress {
   from {
