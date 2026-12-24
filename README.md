@@ -4,21 +4,23 @@ The Wisdom landing page: a Next.js app that renders to one static page.
 
 One frame runs down the page: two rails, hairlines between sections, and every picture flush in its own cells. Each picture looks like the Enterprise dashboard, and lines are straight or turn at right angles.
 
-- **Hero:** the problem, beside a project's commit log. Opening a commit shows who asked for it, and in what words. Below it, three facts and the Enterprise film.
+- **Hero:** the solution first ("Keep the intent behind your code."), the problem in the line under it. The picture is GitHub's commit list, in GitHub's colours, joined to the session behind the chosen commit: what changed, and why. It opens on `OPENS_ON`, a commit that needs no story. Below it, one strip of facts and the Enterprise film.
 - **Follow one decision:** the map. Every section after it follows the same commit, `9c983e2`, in the order things happen, and its name stays under the menu while you read.
   1. **Collaboration:** three sessions from three agents, each joined to its commit on one line.
   2. **Review:** the diff beside the session that wrote it; "Why?" on a file opens the turn. Wisdom Enterprise.
-  3. **Past decisions:** ten months later, the same request without Wisdom and with it. This is in open-source Wisdom.
-  4. **Governance:** the decision as a policy for every agent, and what happens when it changes. Planned for Enterprise, not built yet.
+  3. **Past decisions:** ten months later, the same request with Wisdom and without it. This is in open-source Wisdom.
+  4. **Governance:** sessions go into Wisdom and one playbook comes out for every agent: policies, skills, decisions, guides. Decisions and guides exist today; policies and skills made from sessions do not yet.
 - **Security:** the box is the customer's network. The server is joined to GitHub; we are outside and joined to nothing.
 - **Footer:** the wordmark, with the bot as its "o".
+
+Keep it short: one line of text per section, and the picture says the rest. Solution first, problem second.
 
 Plex Sans is us, Plex Mono is the machine, and cream is what a person said. Green joins the two.
 
 ## What is real
 
-- The answers without and with Wisdom are real Claude Code answers, word for word and shortened, from `../wisdom-demo-film/real-runs`. So is the count, 3 of 3 runs each way.
-- Commit `9c983e2` is from that same project: Karan's words, the turns, the step counts and the agent's replies. Its code in Review is shortened and renamed so a visitor can read it. The other commits in `lib/commits.ts` are written for this page, and so is Karan's "Today" message under Governance.
+- The answers with and without Wisdom are real Claude Code answers, word for word and shortened, from `../wisdom-demo-film/real-runs`. So is the count, 3 of 3 runs each way.
+- Commit `9c983e2` is from that same project: Karan's words and the agent's replies (their first sentences). Its code in Review is shortened and renamed so a visitor can read it. The other commits in `lib/commits.ts` are written for this page, and so are the playbook under Governance.
 - The project lives in one file, `lib/commits.ts`, so a person, an agent, a hash or a quote is the same wherever it appears. Each person keeps to one agent. Every commit must look odd in the code until you read what was said, and must make sense to somebody who runs billing.
 - The facts under "It runs on your own server" come from `server/SETUP.md` and `server/GITHUB.md` in `wisdom-enterprise`. The server contacts GitHub and nothing else.
 
@@ -54,7 +56,7 @@ The tests cover:
 - The map leads to the four steps in order, and each step's name stays in view while you read it.
 - Each session stays joined to its own commit, wide and narrow, with the same words as in the log.
 - The film: it plays muted, stays paused once paused, the progress bar seeks, and the sound turns on.
-- The two answers, "Why?" on a file, the policy, the setup prompt and the booking days.
+- The two answers, "Why?" on a file, what sessions become, the setup prompt and the booking days.
 - Phones and reduced motion: nothing moves on its own.
 
 To run them side by side: `npx playwright test --fully-parallel --workers=4`.
@@ -81,12 +83,12 @@ app/layout.tsx            fonts (self-hosted) and metadata
 app/page.tsx              every section, in order
 app/globals.css           all styles, in rem
 components/
-  history.tsx             the hero's commit log
+  history.tsx             the hero: GitHub's commit list, and the session behind the chosen commit
   hero-film.tsx           the MP4 under a plain video bar (play, progress, time, sound, full screen); plays only on screen
   sessions.tsx            three sessions joined to their commits on one line
   answers.tsx             the two real answers to one request
   why.tsx                 a diff beside the session that wrote it
-  policy.tsx              a message, the policy it becomes, and the agents that follow it
+  governance.tsx          sessions in, one playbook out
   network.tsx             the customer's network, GitHub, and us
   people.tsx              the portraits, the agents' logos and the Wisdom mark
   setup-prompt.tsx        one button that copies the setup prompt
@@ -107,7 +109,7 @@ scripts/
 ## Behaviour worth knowing
 
 - **Scrolling is always the browser's own.** Nothing catches the wheel. Nothing waits for a scroll position, so no picture is ever half drawn.
-- **Pictures that change by themselves** (log, policy) do it only while on screen, for a few turns, and stop as soon as the visitor touches them.
+- **Pictures that change by themselves** (the commit list, governance) do it only while on screen, for a few turns, and stop as soon as the visitor touches them.
 - **Phones (700px and narrower) and reduced motion:** nothing moves on its own, and the film shows its poster with native controls. Taps still work.
 - **Up to 1000px wide,** the pictures stand up: what ran across runs down one vertical line.
 - **Big screens:** the root font size grows from about a 1600×1000 window, by the smaller of width and height, up to twice the size. Everything is in rem, so the whole page grows with it.
