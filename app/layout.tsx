@@ -1,31 +1,22 @@
-﻿import type { Metadata, Viewport } from 'next';
-import { Fira_Code } from 'next/font/google';
-import Script from 'next/script';
+import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 
-const fira = Fira_Code({ subsets: ['latin'], variable: '--font-fira', display: 'swap' });
+const sans = IBM_Plex_Sans({ subsets: ['latin'], variable: '--font-sans' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   title: 'Wisdom',
   description:
-    'Wisdom records every agent session and ties each commit to the session that made it.',
+    'An agent writes the code, the session closes, and the intent is gone. Wisdom keeps every session with the commit it made.',
 };
 
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#0d1117' };
-
-// --z: the whole page's size on big screens. 1 up to about 1600x1000, then it grows with the smaller of
-// width and height (up to 2). Set before first paint so nothing jumps.
-const PAGE_SCALE = `(function(){var r=document.documentElement,f=function(){r.style.setProperty('--z',Math.max(1,Math.min(2,innerWidth/1600,innerHeight/1000)).toFixed(3))};f();addEventListener('resize',f)})();`;
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#060706' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fira.variable} suppressHydrationWarning>
-      <body>
-        {children}
-        <Script id="page-scale" strategy="beforeInteractive">
-          {PAGE_SCALE}
-        </Script>
-      </body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

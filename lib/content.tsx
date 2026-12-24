@@ -107,7 +107,7 @@ Rules:
    - Then \`git switch -c wisdom-dashboard\`, \`git add .github/workflows/ wisdom-team.yaml\`, \`git commit -m "Add the Wisdom team dashboard"\`, with exactly that message. Ask me: **Push this branch and open a pull request?** On yes: \`git push -u origin wisdom-dashboard\` and \`gh pr create --base <main branch> --head wisdom-dashboard --title "Add the Wisdom team dashboard" --body "Builds and deploys the team's Wisdom dashboard, checks pull requests, and links GitHub's squash and rebase merges."\`, with exactly that body, and show me the link.
    - Tell me: once I merge it, GitHub Actions builds the dashboard, and a few minutes later it is at the address the command printed (\`wisdom view commits --team\` prints it too). Teammates sign in with GitHub.`;
 
-/** The hero walkthrough: the Wisdom Enterprise film (see README, "The film"). `duration` is in seconds. */
+/** The film under the hero: the Wisdom Enterprise film (see README, "The film"). `duration` is in seconds. */
 export const WALKTHROUGH = {
   src: '/film/wisdom-enterprise-demo.mp4',
   poster: '/film/wisdom-enterprise-demo-poster.jpg',
@@ -121,17 +121,17 @@ export const FAQS: [question: string, answer: ReactNode][] = [
     <>
       No. Observability tools trace an agent&apos;s calls for a dashboard. Wisdom records the whole
       session and ties each line of a commit to the step that wrote it. Agents read that record too:
-      the next session, or a reviewer&apos;s own agent, opens the exact steps behind a change. With
-      your team, the record travels with the code through git, so a pull request arrives with its
-      why.
+      the next session, or a reviewer&apos;s own agent, opens the exact steps behind a change. When
+      you work as a team the record is shared too, so a pull request arrives with its intent.
     </>,
   ],
   [
-    'Where is our data stored? Does anything go to a Wisdom server?',
+    'Where is our data stored? Does anything come to you?',
     <>
-      There is no Wisdom server. Each recording stays in the project&apos;s <code>.wisdom/</code>{' '}
-      folder on the machine that made it, kept out of git. In team mode, sessions and commit records
-      travel only through your own git remote, as hidden refs next to your code.
+      Nothing comes to us. In open-source Wisdom, each recording stays in the project&apos;s{' '}
+      <code>.wisdom/</code> folder on the machine that made it, and team mode sends sessions only
+      through your own git remote, as hidden refs next to your code. With Wisdom Enterprise, your
+      team&apos;s sessions and commit records are kept on a server that your company runs.
     </>,
   ],
   [
@@ -175,7 +175,7 @@ export const FOOTER_LINKS: [heading: string, links: [label: string, href: string
   [
     'Product',
     [
-      ['Walkthrough', LINKS.youtube],
+      ['The film', '#film'],
       ['Install', '#start'],
       ['Changelog', `${LINKS.github}/releases`],
       ['Roadmap', `${LINKS.github}/blob/main/docs/roadmap.md`],

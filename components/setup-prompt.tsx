@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 
-/** The supported agents, and one button that copies the setup prompt (the prompt itself is not shown). */
+const IDLE = 'Copy setup prompt';
+
+/** One button that copies the setup prompt; the prompt itself is not shown. */
 export function SetupPrompt({ text }: { text: string }) {
-  const [label, setLabel] = useState('Copy setup prompt');
+  const [label, setLabel] = useState(IDLE);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -12,30 +14,13 @@ export function SetupPrompt({ text }: { text: string }) {
     } catch {
       setLabel('Copy failed, try again');
     }
-    setTimeout(() => setLabel('Copy setup prompt'), 2200);
+    setTimeout(() => setLabel(IDLE), 2200);
   };
   return (
-    <div className="setup">
-      <ul className="agents" aria-label="Supported agents">
-        <li>
-          <img src="/agents/claude-code.svg" alt="" width={28} height={28} />
-          Claude Code
-        </li>
-        <li>
-          <img src="/agents/codex.png" alt="" width={28} height={28} />
-          Codex
-        </li>
-        <li>
-          <img src="/agents/pi.svg" alt="" width={28} height={28} />
-          Pi
-        </li>
-      </ul>
-      <button className="setup-copy" type="button" onClick={copy} aria-live="polite">
-        <span className="p" aria-hidden="true">
-          &gt;
-        </span>
-        {label}
-      </button>
-    </div>
+    <button className="paste" type="button" onClick={copy}>
+      <span aria-hidden="true">❯</span>
+      <span aria-live="polite">{label}</span>
+      <i aria-hidden="true" />
+    </button>
   );
 }

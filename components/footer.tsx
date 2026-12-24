@@ -4,11 +4,7 @@ import { FooterBot } from './footer-bot';
 const external = (href: string) => href.startsWith('http');
 
 const SOCIAL: [label: string, href: string, path: string][] = [
-  [
-    'GitHub',
-    LINKS.github,
-    GITHUB_ICON,
-  ],
+  ['GitHub', LINKS.github, GITHUB_ICON],
   [
     'npm',
     LINKS.npm,
