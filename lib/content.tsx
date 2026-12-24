@@ -107,10 +107,11 @@ Rules:
    - Then \`git switch -c wisdom-dashboard\`, \`git add .github/workflows/ wisdom-team.yaml\`, \`git commit -m "Add the Wisdom team dashboard"\`, with exactly that message. Ask me: **Push this branch and open a pull request?** On yes: \`git push -u origin wisdom-dashboard\` and \`gh pr create --base <main branch> --head wisdom-dashboard --title "Add the Wisdom team dashboard" --body "Builds and deploys the team's Wisdom dashboard, checks pull requests, and links GitHub's squash and rebase merges."\`, with exactly that body, and show me the link.
    - Tell me: once I merge it, GitHub Actions builds the dashboard, and a few minutes later it is at the address the command printed (\`wisdom view commits --team\` prints it too). Teammates sign in with GitHub.`;
 
-/** The hero walkthrough: the film rendered to MP4 (see README, "The film"). */
+/** The hero walkthrough: the Wisdom Enterprise film (see README, "The film"). `duration` is in seconds. */
 export const WALKTHROUGH = {
-  src: '/film/wisdom-walkthrough.mp4',
-  poster: '/film/wisdom-walkthrough-poster.jpg',
+  src: '/film/wisdom-enterprise-demo.mp4',
+  poster: '/film/wisdom-enterprise-demo-poster.jpg',
+  duration: 116.7,
 };
 
 /** What a company asks before rolling Wisdom out; each answer from the docs (team.md, usage.md, installation.md). */

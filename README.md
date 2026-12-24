@@ -5,7 +5,7 @@ The Wisdom landing page: a Next.js app that renders to one static page.
 - **Hero:** a tilted contribution board with "wisdom" written in it, and the walkthrough film as an MP4.
 - **Collaboration** shows how Wisdom links sessions from three different coding agents to one shared commit history.
 - **Past decisions** traces a question about old code back to the session where it was decided. This is in open-source Wisdom.
-- **Code review** shows a reviewer reading the agent session and the code together. Wisdom Enterprise.
+- **Review** shows a reviewer reading the agent session and the code together. Wisdom Enterprise.
 - **Governance** previews how a team's decisions will become policies and skills for its agents. Planned for Enterprise, not built yet.
 - **Footer:** the wordmark, with the bot as its "o".
 
@@ -37,21 +37,23 @@ The tests cover:
 
 - Layout at six viewport sizes, from 320px to 2560px: no sideways scroll and no page errors.
 - The nav links.
-- The walkthrough video: it plays muted, stays paused once paused, and the progress bar seeks.
+- The walkthrough video: it plays muted, stays paused once paused, the progress bar seeks, and the sound turns on.
 - The slideshow starts with Collaboration, advances on a timer, and supports manual navigation and direct links.
 - The static phone page.
 - Reduced motion.
 
 ## The film
 
-The film page, `../assets/wisdom-team-final.html`, is the source for the hero. Every frame of it is a pure function of time, `render(t)`.
+The hero plays the Wisdom Enterprise demo film: music only, muted until the visitor turns the sound on. Its source and its 4K master are in `../wisdom-demo-film`, which has its own README. To update the site's copy after a new render (2560×1440, 60 fps):
 
-| What                     | How                                                                              | Output                                              |
-| ------------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Hero walkthrough         | `npm run film:render`: draws every frame at 1920×1080 and encodes it with ffmpeg | `public/film/wisdom-walkthrough.mp4` and its poster |
-| Film source and duration | `npm run film:sync` copies the film's drawing code                               | `lib/film/film.generated.js`                        |
+```sh
+ffmpeg -i ../wisdom-demo-film/wisdom-enterprise-demo.mp4 -vf scale=2560:1440:flags=lanczos -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart public/film/wisdom-enterprise-demo.mp4
+ffmpeg -ss 24 -i ../wisdom-demo-film/wisdom-enterprise-demo.mp4 -frames:v 1 -vf scale=1920:-1 -q:v 3 public/film/wisdom-enterprise-demo-poster.jpg
+```
 
-When the film changes, run both commands again. The sync script stops with a message if the film's structure changes in a way it can't follow. `film:render` needs ffmpeg on PATH and takes about 15 minutes.
+If its length changes, update `WALKTHROUGH.duration` in `lib/content.tsx`.
+
+`lib/film/`, `npm run film:sync` and `npm run film:render` belong to the previous walkthrough. The page no longer uses them.
 
 ## Structure
 
@@ -63,7 +65,7 @@ app/page.tsx              nav, hero, feature slides, setup, FAQ, contact, footer
 app/globals.css           shared styles sized with --z (page) and --k (board)
 components/
   board.tsx               the hero board: cells, --k, dimming on scroll, click to light a cell
-  hero-film.tsx           the MP4 under a plain video bar (play, progress, time, full screen); plays only on screen
+  hero-film.tsx           the MP4 under a plain video bar (play, progress, time, sound, full screen); plays only on screen
   feature-slides.tsx      feature playback, scrolling, controls and deep links
   feature.module.css      layout and typography shared by the slides
   team-art.tsx            portraits, labels and the Wisdom mark shared by the slides
@@ -80,10 +82,10 @@ lib/
   content.tsx             shared links, setup prompt, FAQ and footer links
   board.ts                the seeded board and heat strip
   motion.ts               phone and reduced-motion rules
-  film/                   the generated film, its types, the steady cut, the video-time map
+  film/                   the previous walkthrough, no longer used
 scripts/
-  sync-film.mjs           film page -> lib/film/film.generated.js
-  render-walkthrough.mjs  film page -> public/film/*.mp4 and poster
+  sync-film.mjs           previous walkthrough -> lib/film/film.generated.js
+  render-walkthrough.mjs  previous walkthrough -> MP4 and poster
 ```
 
 ## Behaviour worth knowing
