@@ -69,7 +69,7 @@ export default function Home() {
           slides={[
             { id: 'collaboration', name: 'Collaboration', content: <Collaboration /> },
             { id: 'past-decisions', name: 'Past decisions', content: <PastDecisions /> },
-            { id: 'code-review', name: 'Code review', content: <CodeReview /> },
+            { id: 'code-review', name: 'Review', content: <CodeReview /> },
             { id: 'governance', name: 'Governance', content: <Governance /> },
           ]}
         />
