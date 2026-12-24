@@ -16,9 +16,9 @@ export function History() {
     <div className="log" ref={watch} style={{ '--n': LOG.length } as CSSProperties}>
       <p className="bar">
         <span>acme/billing</span>
-        <span>Sample project</span>
+        <span>main</span>
       </p>
-      <ol aria-label="A sample project's commits">
+      <ol aria-label="Commits on main">
         {LOG.map((c, i) => (
           <li
             key={c.hash}
@@ -40,7 +40,7 @@ export function History() {
             <div className="said" id={`commit-${c.hash}`}>
               <p className="by">
                 <Face who={c.who} />
-                <b>{c.who}</b>
+                <b>{c.who}</b> asked
                 <AgentName agent={AGENT_OF[c.who]} />
               </p>
               <blockquote>{c.said}</blockquote>

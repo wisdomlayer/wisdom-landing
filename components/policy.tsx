@@ -6,11 +6,17 @@ import { AgentName, Face } from './people';
 
 const { said, when } = COMMITS.find((c) => c.hash === FOLLOWED)!;
 const MINDS = [
-  { when, said, rule: 'Never lock an account for paying late.' },
+  {
+    when,
+    said,
+    rule: 'Never lock an account for paying late.',
+    why: 'Northwind, our biggest customer, pays 3 weeks late every month.',
+  },
   {
     when: 'Today',
-    said: "ok we can lock now. but 30 days late, not 14, so northwind doesn't get caught",
-    rule: 'Lock an account once it is 30 days late. Never earlier.',
+    said: 'some customers never pay at all. lock them at 30 days, northwind always pays before that',
+    rule: 'Lock an account when a payment is 30 days late.',
+    why: 'Some customers never pay. Northwind always pays before 30 days.',
   },
 ];
 const TEAM: Who[] = ['Mina', 'Priya', 'Arjun'];
@@ -53,10 +59,11 @@ export function Policy() {
           <span>Version {step + 1}</span>
         </p>
         <div className="swap">
-          {MINDS.map(({ rule }, i) => (
-            <b key={rule} aria-hidden={i !== step}>
-              {rule}
-            </b>
+          {MINDS.map(({ rule, why }, i) => (
+            <div key={rule} aria-hidden={i !== step}>
+              <b>{rule}</b>
+              <p>Why: {why}</p>
+            </div>
           ))}
         </div>
       </div>

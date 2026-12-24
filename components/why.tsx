@@ -3,39 +3,39 @@
 import { useState } from 'react';
 import { AgentName, Face } from './people';
 
-// The real commit and session from the sample project, as the Enterprise dashboard shows them.
-const FILES = [
+// The followed commit, its code shortened to what a reader needs. Karan's words and the agent's replies are from the real
+// session (../wisdom-demo-film/real-runs/karan-first-session.txt).
+const FILES: { path: string; added: number; from: number; code: string }[] = [
   {
     path: 'src/overdue.ts',
-    added: 41,
-    lines: [
-      [12, '/** Emails each customer once about all their overdue invoices. */'],
-      [13, 'export async function chaseOverdue(now: Date) {'],
-      [0, ''],
-      [41, "daily('chase overdue invoices', 9, chaseOverdue);"],
-    ],
+    added: 24,
+    from: 19,
+    code: `// Every morning at 9, one email to each customer with overdue invoices.
+daily('9:00', async () => {
+  for (const customer of await findOverdueCustomers()) {
+    await sendEmail(customer, overdueReminder(customer));
+  }
+});`,
   },
   {
     path: 'test/overdue.test.ts',
-    added: 65,
-    lines: [
-      [50, "test('keeps emailing but never locks the account, however late', async () => {"],
-      [51, "  customer('cat', 2);"],
-      [52, '  await tick(january(16, 9));'],
-      [53, '  await tick(january(30, 9));'],
-      [54, '  assert.equal(outbox.length, 2);'],
-      [55, "  assert.equal(getAccount('cat').locked, false);"],
-      [56, '});'],
-    ],
+    added: 36,
+    from: 31,
+    code: `test('keeps emailing but never locks the account, however late', async () => {
+  const customer = await createCustomer({ daysLate: 60 });
+  await runDailyJobs();
+  assert(wasEmailed(customer));
+  assert(!customer.locked);
+});`,
   },
-] as const;
+];
 
 const TURNS = [
   {
     said: "when an invoice is overdue, email them every morning at 9 until they pay. and lock their account once they're 14 days late",
     steps: '8 steps',
     reply:
-      "The reminder and lock logic is written and all 5 tests pass, but it won't run in production yet.",
+      'The account locks at the 9am run once any invoice is 14 days late. The emails continue after that and say the account is locked.',
   },
   {
     said: "take the lock out. northwind pays 3 weeks late every single month and they're our biggest customer",
@@ -50,6 +50,21 @@ const TURNS = [
   },
 ];
 
+const TOKENS = /(\/\/.*|'[^']*'|\b(?:const|await|async|for|of)\b)/;
+const kind = (t: string) => (t[0] === '/' ? 'note' : t[0] === "'" ? 'string' : 'word');
+
+/** One line of code; every second piece of the split is a comment, a string or a keyword. */
+const paint = (line: string) =>
+  line.split(TOKENS).map((t, i) =>
+    i % 2 ? (
+      <span key={i} className={kind(t)}>
+        {t}
+      </span>
+    ) : (
+      t
+    ),
+  );
+
 /** A commit beside the session that made it. "Why?" on a file opens the turn that wrote it. */
 export function Why() {
   const [turn, setTurn] = useState(2);
@@ -58,11 +73,11 @@ export function Why() {
       <div className="diff">
         <p className="bar">
           <span>
-            <code>9c983e2</code> in #41 Overdue emails
+            <code>9c983e2</code> pull request #41
           </span>
-          <span className="ok">all recorded</span>
+          <span className="ok">fully recorded</span>
         </p>
-        {FILES.map(({ path, added, lines }) => (
+        {FILES.map(({ path, added, from, code }) => (
           <div className="file" key={path}>
             <p>
               <code>{path}</code>
@@ -74,24 +89,18 @@ export function Why() {
                   aria-pressed={turn === t}
                   onClick={() => setTurn(t)}
                 >
-                  Why? t{t}
+                  Why? Turn {t}
                 </button>
               ))}
               <span className="added">+{added}</span>
             </p>
             <pre>
-              {lines.map(([n, text]) =>
-                n ? (
-                  <span key={n} className="line">
-                    <i>{n}</i>
-                    {text}
-                  </span>
-                ) : (
-                  <span key="gap" className="line gap">
-                    <i>&#8942;</i>
-                  </span>
-                ),
-              )}
+              {code.split('\n').map((line, i) => (
+                <span key={i} className="line">
+                  <i>{from + i}</i>
+                  {paint(line)}
+                </span>
+              ))}
             </pre>
           </div>
         ))}
@@ -111,7 +120,7 @@ export function Why() {
             return (
               <li key={steps} data-open={open}>
                 <button type="button" aria-expanded={open} onClick={() => setTurn(i + 1)}>
-                  <span>t{i + 1}</span>
+                  <span>Turn {i + 1}</span>
                   <b>{said}</b>
                   <small>{steps}</small>
                 </button>

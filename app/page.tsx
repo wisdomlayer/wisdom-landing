@@ -164,9 +164,10 @@ export default function Home() {
               <div className="head">
                 <h2>Follow one decision.</h2>
                 <p>
-                  Karan told an agent to lock customers who pay late, then took it back: their
-                  biggest customer always pays late. The code never mentions it. Here is what Wisdom
-                  does with it.
+                  Karan asked an agent to email customers about overdue invoices, and to lock their
+                  accounts after 14 days. Then Karan took the lock out, because Northwind, their
+                  biggest customer, always pays late. The emails shipped. The reason is nowhere in
+                  the code.
                 </p>
               </div>
               <ol className="map">

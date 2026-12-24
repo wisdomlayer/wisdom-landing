@@ -18,8 +18,8 @@ Plex Sans is us, Plex Mono is the machine, and cream is what a person said. Gree
 ## What is real
 
 - The answers without and with Wisdom are real Claude Code answers, word for word and shortened, from `../wisdom-demo-film/real-runs`. So is the count, 3 of 3 runs each way.
-- Commit `9c983e2`, its session, turns, code and line numbers are from the same sample project. The other commits in `lib/commits.ts` are examples written for this page, and so is Karan's "Today" message under Governance.
-- The sample project lives in one file, `lib/commits.ts`, so a person, an agent, a hash or a quote is the same wherever it appears. Each person keeps to one agent.
+- Commit `9c983e2` is from that same project: Karan's words, the turns, the step counts and the agent's replies. Its code in Review is shortened and renamed so a visitor can read it. The other commits in `lib/commits.ts` are written for this page, and so is Karan's "Today" message under Governance.
+- The project lives in one file, `lib/commits.ts`, so a person, an agent, a hash or a quote is the same wherever it appears. Each person keeps to one agent. Every commit must look odd in the code until you read what was said, and must make sense to somebody who runs billing.
 - The facts under "It runs on your own server" come from `server/SETUP.md` and `server/GITHUB.md` in `wisdom-enterprise`. The server contacts GitHub and nothing else.
 
 ## Run
@@ -95,7 +95,7 @@ components/
   footer.tsx              links, wordmark, social icons
   footer-bot.tsx          the bot's eyes follow the pointer
 lib/
-  commits.ts              the sample project: people, agents, commits and words
+  commits.ts              the project in every picture: people, agents, commits and words
   content.tsx             shared links, setup prompt, FAQ and footer links
   motion.ts               phone and reduced-motion rules, and useSteps for the pictures that change by themselves
   film/                   the previous walkthrough, no longer used

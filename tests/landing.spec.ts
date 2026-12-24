@@ -46,8 +46,8 @@ test('the log opens commits by itself until the visitor picks one', async ({ pag
   await page.goto('/');
   const open = page.locator('.log li[data-open=true]');
   await expect(open).toContainText('take the lock out');
-  await expect(open).toContainText('leave the old endpoint in', { timeout: 6000 });
-  await page.getByRole('button', { name: /Show yen without decimals/ }).hover();
+  await expect(open).toContainText('we promised it in their contracts', { timeout: 6000 });
+  await page.getByRole('button', { name: /Stop multiplying yen by 100/ }).hover();
   await expect(open).toContainText('yen has no cents');
   await page.waitForTimeout(5000);
   await expect(open).toContainText('yen has no cents');
@@ -138,14 +138,14 @@ test('"Why?" on a file opens the turn that wrote it', async ({ page }) => {
   await page.getByRole('button', { name: 'Why src/overdue.ts? Turn 1' }).click();
   await expect(open).toHaveCount(1);
   await expect(open).toContainText("lock their account once they're 14 days late");
-  await expect(page.getByText(/reminder and lock logic is written/)).toBeVisible();
+  await expect(page.getByText(/locks at the 9am run/)).toBeVisible();
 });
 
 test('a change of mind changes the policy, and it is marked as planned', async ({ page }) => {
   await page.goto('/#governance');
   const section = page.locator('#governance');
   await section.getByRole('button', { name: 'Today' }).click();
-  await expect(section.getByText(/once it is 30 days late/)).toBeVisible();
+  await expect(section.getByText(/when a payment is 30 days late/)).toBeVisible();
   await expect(section.getByText('Never lock an account for paying late.')).toBeHidden();
   await expect(section.getByText('Version 2')).toBeVisible();
   await expect(section.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(

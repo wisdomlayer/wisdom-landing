@@ -6,7 +6,7 @@ export const AGENTS: Record<Agent, string> = {
   Pi: '/agents/pi.svg',
 };
 
-/** Pixel portraits of the sample project's developers, 20x20. Mina, Karan and Priya are the ones in the film. */
+/** Pixel portraits of the developers in lib/commits.ts, 20x20. Mina, Karan and Priya are the ones in the film. */
 const PORTRAITS = {
   Mina: (
     <>
