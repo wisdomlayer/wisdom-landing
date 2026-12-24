@@ -7,6 +7,8 @@ for (const [width, height] of [
   [320, 700],
   [390, 844],
   [768, 1024],
+  [1001, 800],
+  [1101, 800],
   [1366, 700],
   [1920, 1000],
   [2560, 1300],
@@ -23,15 +25,37 @@ for (const [width, height] of [
     expect(errors).toEqual([]);
   });
 
-test('the nav links to the docs and GitHub, nothing else', async ({ page }) => {
+test('the nav leads to the page, the docs, GitHub and a demo; every link on the page has a target', async ({
+  page,
+}) => {
   await page.goto('/');
   const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(links).toHaveCount(2);
-  await expect(links.nth(0)).toHaveAttribute('href', 'https://wisdomlayer.github.io/wisdom-docs');
-  await expect(links.nth(1)).toHaveAttribute('href', 'https://github.com/wisdomlayer/wisdom');
+  await expect(links).toHaveText(['Product', 'Security', 'Docs', 'GitHub', 'Book a demo']);
+  await expect(links.nth(2)).toHaveAttribute('href', 'https://wisdomlayer.github.io/wisdom-docs');
+  await expect(links.nth(3)).toHaveAttribute('href', 'https://github.com/wisdomlayer/wisdom');
+  const dead = await page.evaluate(() =>
+    [...document.querySelectorAll('a')]
+      .map((a) => a.getAttribute('href') ?? '')
+      .filter((h) => (h.startsWith('#') ? !document.getElementById(h.slice(1)) : !h)),
+  );
+  expect(dead).toEqual([]);
 });
 
-test('the walkthrough is an MP4 that plays muted and stays paused once paused, and seeks', async ({
+test('the log opens commits by itself until the visitor picks one', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const open = page.locator('.log li[data-open=true]');
+  await expect(open).toContainText('take the lock out');
+  await expect(open).toContainText('leave the old endpoint in', { timeout: 6000 });
+  await page.getByRole('button', { name: /Show yen without decimals/ }).hover();
+  await expect(open).toContainText('yen has no cents');
+  await page.waitForTimeout(5000);
+  await expect(open).toContainText('yen has no cents');
+  await expect(open).toHaveCount(1);
+  await expect(page.locator('.log .said:visible')).toHaveCount(1);
+});
+
+test('the film is an MP4 that plays muted and stays paused once paused, and seeks', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -57,106 +81,112 @@ test('the walkthrough is an MP4 that plays muted and stays paused once paused, a
   await expect(video).toHaveJSProperty('muted', true);
 });
 
-test('the shared history diagram follows the demo', async ({ page }) => {
-  await page.goto('/#features');
-  const section = page.locator('#collaboration-content');
-  await expect(section).toBeInViewport();
-  const diagram = section.getByRole('figure', { name: /three developers/i });
-  for (const agent of ['Claude Code', 'Codex', 'Pi']) {
-    await expect(diagram.getByText(agent, { exact: true })).toBeVisible();
-  }
-  await expect(diagram.locator('figcaption')).toHaveText('Shared commits + sessions');
-  await expect(section.getByRole('link')).toHaveAttribute('href', /team\/how-sharing-works\/$/);
-  await expect(page.locator('main > .hero + #features + #start')).toHaveCount(1);
-});
-
-test('features settle under the nav and advance without moving the controls', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  const section = page.locator('#features');
-  await section.evaluate((el) =>
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY - 520, behavior: 'instant' }),
-  );
-  await page.mouse.wheel(0, 300);
-  const nav = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
-  await expect.poll(async () => Math.abs((await section.boundingBox())!.y - nav)).toBeLessThan(2);
-  const ask = page.getByRole('button', { name: 'Collaboration' });
-  const past = page.getByRole('button', { name: 'Past decisions' });
-  await expect(ask).toHaveAttribute('aria-current', 'step');
-  const row = await past.boundingBox();
-  const timer = page.getByRole('button', { name: 'Pause slideshow' }).locator('circle').last();
-  await timer.evaluate((el) =>
-    el.dispatchEvent(new AnimationEvent('animationend', { bubbles: true, elapsedTime: 0 })),
-  );
-  await expect(ask).toHaveAttribute('aria-current', 'step');
-  await expect(past).toHaveAttribute('aria-current', 'step', { timeout: 14000 });
-  await expect(page.locator('#collaboration-content')).toBeHidden();
-  expect(await past.boundingBox()).toEqual(row);
-  await page.getByRole('button', { name: 'Pause slideshow' }).click();
-  await page.getByRole('button', { name: 'Previous feature' }).click();
-  await expect(ask).toHaveAttribute('aria-current', 'step');
-  await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeVisible();
-  await page.mouse.wheel(0, 950);
-  await expect(page.locator('#start')).toBeInViewport();
-  await expect(ask).toHaveAttribute('aria-current', 'step');
-});
-
-test('a feature link opens the requested slide and manual controls work', async ({ page }) => {
-  await page.goto('/#code-review');
-  const ask = page.locator('#collaboration-content');
-  const review = page.locator('#code-review-content');
-  const governance = page.locator('#governance-content');
-  await expect(review.getByRole('heading')).toBeInViewport();
-  await expect(review.getByRole('figure')).toHaveAccessibleName(
-    /agent session and the code changes against what was asked/,
-  );
-  await page.getByRole('button', { name: 'Collaboration' }).press('Enter');
-  await expect(review).toBeHidden();
-  await expect(page).toHaveURL(/#collaboration$/);
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  const past = page.locator('#past-decisions-content');
-  await expect(past.getByRole('figure')).toHaveAccessibleName(/original session.*months ago/);
-  await expect(past.getByRole('link')).toHaveAttribute(
-    'href',
-    /guides\/agents-read-sessions\/#what-to-ask$/,
-  );
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  await expect(review).toBeVisible();
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  await expect(page).toHaveURL(/#governance$/);
-  await expect(governance.getByRole('figure')).toHaveAccessibleName(/become policies and skills/);
-  for (const section of [review, governance]) {
-    await expect(section.locator('a', { hasText: /Enterprise/ })).toHaveAttribute('href', '#talk');
-  }
-  await page.getByRole('button', { name: 'Next feature' }).click();
-  await expect(ask).toBeVisible();
-  await page.getByRole('button', { name: 'Previous feature' }).click();
-  await expect(governance).toBeVisible();
-  await page.goto('/#collaboration');
-  await expect(ask.locator('h2')).toBeInViewport();
-});
-
-test('phones get a static page: poster with native controls, flat board, all four diagrams', async ({
+test('the map leads to the four steps in order, and each step says its name while you read it', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const links = page.locator('.map a');
+  await expect(links).toHaveCount(4);
+  const ids = await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')!.slice(1)));
+  const inPage = await page
+    .locator('#features section[id]')
+    .evaluateAll((all) => all.map((s) => s.id));
+  expect(inPage).toEqual(ids);
+  for (const [i, id] of ids.entries()) {
+    const name = (await links.nth(i).locator('b').innerText()).trim();
+    await page.evaluate((id) => {
+      const r = document.getElementById(id)!.getBoundingClientRect();
+      scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: 'instant' });
+    }, id);
+    const step = page.locator(`#${id} .step`);
+    await expect(step).toContainText(name);
+    await expect(step).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('each session is joined to its own commit, on one shared line', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [1440, 1001, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const nodes = await page.locator('.node').evaluateAll((all) =>
+      all.map((n) => {
+        const { left, top } = n.getBoundingClientRect();
+        return { left: Math.round(left), top: Math.round(top) };
+      }),
+    );
+    expect(nodes).toHaveLength(3);
+    expect(new Set(nodes.map((n) => (width > 1000 ? n.top : n.left))).size).toBe(1);
+  }
+  // the same commits, with the same words, as in the log
+  for (const li of await page.locator('.sessions li').all()) {
+    const inLog = page.locator('.log li', { hasText: await li.locator('code').innerText() });
+    await expect(inLog).toContainText(await li.locator('blockquote').innerText());
+  }
+});
+
+test('the same request is answered without and with Wisdom', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/no reason was recorded/)).toBeVisible();
+  await expect(page.getByText(/there is a recorded reason/)).toBeVisible();
+});
+
+test('"Why?" on a file opens the turn that wrote it', async ({ page }) => {
+  await page.goto('/#code-review');
+  const open = page.locator('.session li[data-open=true]');
+  await expect(open).toContainText('take the lock out');
+  await page.getByRole('button', { name: 'Why src/overdue.ts? Turn 1' }).click();
+  await expect(open).toHaveCount(1);
+  await expect(open).toContainText("lock their account once they're 14 days late");
+  await expect(page.getByText(/reminder and lock logic is written/)).toBeVisible();
+});
+
+test('a change of mind changes the policy, and it is marked as planned', async ({ page }) => {
+  await page.goto('/#governance');
+  const section = page.locator('#governance');
+  await section.getByRole('button', { name: 'Today' }).click();
+  await expect(section.getByText(/once it is 30 days late/)).toBeVisible();
+  await expect(section.getByText('Never lock an account for paying late.')).toBeHidden();
+  await expect(section.getByText('Version 2')).toBeVisible();
+  await expect(section.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
+    'href',
+    '#talk',
+  );
+});
+
+test('the setup prompt is copied whole', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/#start');
+  await page.getByRole('button', { name: 'Copy setup prompt' }).click();
+  await expect(page.getByRole('button', { name: /Copied/ })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    'Set up Wisdom (https://github.com/wisdomlayer/wisdom',
+  );
+});
+
+test('the calendar offers the next ten weekdays', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 24, 23, 30));
+  await page.goto('/#talk');
+  const days = page.locator('.days li a');
+  await expect(days).toHaveCount(10);
+  await expect(days.first()).toHaveAttribute('href', /\?date=2026-12-25&month=2026-12$/);
+  await expect(days.nth(1)).toHaveAccessibleName('Monday, December 28');
+  await expect(days.last()).toHaveAttribute('href', /\?date=2027-01-07&month=2027-01$/);
+});
+
+test('phones: nothing moves on its own, and a tap still opens a commit', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const video = page.locator('.film video');
   await expect(video).toHaveJSProperty('controls', true);
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await expect(page.locator('.scrub')).toHaveCount(0);
-  expect(await page.locator('.board').evaluate((b) => getComputedStyle(b).transform)).not.toContain(
-    'matrix3d',
-  );
-  await expect(page.getByRole('button', { name: 'Next feature' })).toBeHidden();
-  const diagrams = page.locator('#features figure');
-  await expect(diagrams).toHaveCount(4);
-  for (const diagram of await diagrams.all()) {
-    await diagram.scrollIntoViewIfNeeded();
-    await expect(diagram).toBeInViewport({ ratio: 1 });
-  }
-  expect(await noSideScroll(page)).toBe(true);
+  const open = page.locator('.log li[data-open=true]');
+  await page.locator('.log').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(4600);
+  await expect(open).toContainText('take the lock out');
+  await page.getByRole('button', { name: /Skip the bank import/ }).click();
+  await expect(open).toContainText('skip sundays');
 });
 
 test('reduced motion: nothing plays on its own', async ({ browser }) => {
@@ -166,12 +196,16 @@ test('reduced motion: nothing plays on its own', async ({ browser }) => {
   });
   const page = await context.newPage();
   await page.goto('/');
+  await page.waitForTimeout(4600);
+  await expect(page.locator('.log li[data-open=true]')).toContainText('take the lock out');
   const video = page.locator('.film video');
   await video.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await page.locator('#features').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button', { name: 'Pause slideshow' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Next feature' })).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.getAnimations().filter((a) => a.playState === 'running').length,
+    ),
+  ).toBe(0);
   await context.close();
 });

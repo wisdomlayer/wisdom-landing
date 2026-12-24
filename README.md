@@ -2,12 +2,25 @@
 
 The Wisdom landing page: a Next.js app that renders to one static page.
 
-- **Hero:** a tilted contribution board with "wisdom" written in it, and the walkthrough film as an MP4.
-- **Collaboration** shows how Wisdom links sessions from three different coding agents to one shared commit history.
-- **Past decisions** traces a question about old code back to the session where it was decided. This is in open-source Wisdom.
-- **Review** shows a reviewer reading the agent session and the code together. Wisdom Enterprise.
-- **Governance** previews how a team's decisions will become policies and skills for its agents. Planned for Enterprise, not built yet.
+One frame runs down the page: two rails, hairlines between sections, and every picture flush in its own cells. Each picture looks like the Enterprise dashboard, and lines are straight or turn at right angles.
+
+- **Hero:** the problem, beside a project's commit log. Opening a commit shows who asked for it, and in what words. Below it, three facts and the Enterprise film.
+- **Follow one decision:** the map. Every section after it follows the same commit, `9c983e2`, in the order things happen, and its name stays under the menu while you read.
+  1. **Collaboration:** three sessions from three agents, each joined to its commit on one line.
+  2. **Review:** the diff beside the session that wrote it; "Why?" on a file opens the turn. Wisdom Enterprise.
+  3. **Past decisions:** ten months later, the same request without Wisdom and with it. This is in open-source Wisdom.
+  4. **Governance:** the decision as a policy for every agent, and what happens when it changes. Planned for Enterprise, not built yet.
+- **Security:** the box is the customer's network. The server is joined to GitHub; we are outside and joined to nothing.
 - **Footer:** the wordmark, with the bot as its "o".
+
+Plex Sans is us, Plex Mono is the machine, and cream is what a person said. Green joins the two.
+
+## What is real
+
+- The answers without and with Wisdom are real Claude Code answers, word for word and shortened, from `../wisdom-demo-film/real-runs`. So is the count, 3 of 3 runs each way.
+- Commit `9c983e2`, its session, turns, code and line numbers are from the same sample project. The other commits in `lib/commits.ts` are examples written for this page, and so is Karan's "Today" message under Governance.
+- The sample project lives in one file, `lib/commits.ts`, so a person, an agent, a hash or a quote is the same wherever it appears. Each person keeps to one agent.
+- The facts under "It runs on your own server" come from `server/SETUP.md` and `server/GITHUB.md` in `wisdom-enterprise`. The server contacts GitHub and nothing else.
 
 ## Run
 
@@ -35,16 +48,20 @@ The browser tests start the production app on port 3100, so build first. To use 
 
 The tests cover:
 
-- Layout at six viewport sizes, from 320px to 2560px: no sideways scroll and no page errors.
-- The nav links.
-- The walkthrough video: it plays muted, stays paused once paused, the progress bar seeks, and the sound turns on.
-- The slideshow starts with Collaboration, advances on a timer, and supports manual navigation and direct links.
-- The static phone page.
-- Reduced motion.
+- Layout at eight viewport sizes, from 320px to 2560px: no sideways scroll and no page errors.
+- The nav links, and that every link on the page leads somewhere.
+- The log opens commits by itself, and stops once the visitor picks one.
+- The map leads to the four steps in order, and each step's name stays in view while you read it.
+- Each session stays joined to its own commit, wide and narrow, with the same words as in the log.
+- The film: it plays muted, stays paused once paused, the progress bar seeks, and the sound turns on.
+- The two answers, "Why?" on a file, the policy, the setup prompt and the booking days.
+- Phones and reduced motion: nothing moves on its own.
+
+To run them side by side: `npx playwright test --fully-parallel --workers=4`.
 
 ## The film
 
-The hero plays the Wisdom Enterprise demo film: music only, muted until the visitor turns the sound on. Its source and its 4K master are in `../wisdom-demo-film`, which has its own README. To update the site's copy after a new render (2560×1440, 60 fps):
+The page plays the Wisdom Enterprise demo film: music only, muted until the visitor turns the sound on. Its source and its 4K master are in `../wisdom-demo-film`, which has its own README. To update the site's copy after a new render (2560×1440, 60 fps):
 
 ```sh
 ffmpeg -i ../wisdom-demo-film/wisdom-enterprise-demo.mp4 -vf scale=2560:1440:flags=lanczos -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart public/film/wisdom-enterprise-demo.mp4
@@ -60,28 +77,27 @@ If its length changes, update `WALKTHROUGH.duration` in `lib/content.tsx`.
 The page is composed on the server. The client components only add behaviour.
 
 ```text
-app/layout.tsx            fonts (self-hosted), metadata, the page scale --z set before first paint
-app/page.tsx              nav, hero, feature slides, setup, FAQ, contact, footer
-app/globals.css           shared styles sized with --z (page) and --k (board)
+app/layout.tsx            fonts (self-hosted) and metadata
+app/page.tsx              every section, in order
+app/globals.css           all styles, in rem
 components/
-  board.tsx               the hero board: cells, --k, dimming on scroll, click to light a cell
+  history.tsx             the hero's commit log
   hero-film.tsx           the MP4 under a plain video bar (play, progress, time, sound, full screen); plays only on screen
-  feature-slides.tsx      feature playback, scrolling, controls and deep links
-  feature.module.css      layout and typography shared by the slides
-  team-art.tsx            portraits, labels and the Wisdom mark shared by the slides
-  collaboration.tsx       shared history diagram
-  past-decisions.tsx      a question about old code, traced to its original session
-  code-review.tsx         the session and the diff, reviewed together
-  governance.tsx          decisions become policies and skills, kept up to date
-  talk.tsx                "Talk to us": the next 12 weeks as a contribution graph; a day opens the booking page on it
+  sessions.tsx            three sessions joined to their commits on one line
+  answers.tsx             the two real answers to one request
+  why.tsx                 a diff beside the session that wrote it
+  policy.tsx              a message, the policy it becomes, and the agents that follow it
+  network.tsx             the customer's network, GitHub, and us
+  people.tsx              the portraits, the agents' logos and the Wisdom mark
+  setup-prompt.tsx        one button that copies the setup prompt
+  faq.tsx                 questions, as native <details>
+  talk.tsx                the next ten weekdays; each opens the booking page on that day
   footer.tsx              links, wordmark, social icons
   footer-bot.tsx          the bot's eyes follow the pointer
-  copy-button.tsx         a shell command with a copy button
-  to-top.tsx              back to top
 lib/
+  commits.ts              the sample project: people, agents, commits and words
   content.tsx             shared links, setup prompt, FAQ and footer links
-  board.ts                the seeded board and heat strip
-  motion.ts               phone and reduced-motion rules
+  motion.ts               phone and reduced-motion rules, and useSteps for the pictures that change by themselves
   film/                   the previous walkthrough, no longer used
 scripts/
   sync-film.mjs           previous walkthrough -> lib/film/film.generated.js
@@ -90,14 +106,9 @@ scripts/
 
 ## Behaviour worth knowing
 
-- **Phones (700px and narrower) get a static page.**
-  - The board is flat, showing just the word.
-  - Nothing animates.
-  - The walkthrough shows its poster with native controls.
-- **Screens up to 860px wide** show all four features in a vertical list.
-- **Reduced motion** keeps the desktop layout, but nothing plays on its own.
-- **Big screens:**
-  - `--z` grows past 1 from about a 1600×1000 window, by the smaller of width and height, up to 2.
-  - The board scales with its own perspective, so the tilt looks the same at every size.
-- **Feature slides** advance every nine seconds while in view on desktop. Scrolling into the section briefly aligns it below the header. The slide index stays in place as slides change. Select a title, use the previous and next buttons, or pause the timer. Link directly to `#collaboration`, `#past-decisions`, `#code-review` or `#governance`.
-- **Fira Code** is self-hosted through `next/font`.
+- **Scrolling is always the browser's own.** Nothing catches the wheel. Nothing waits for a scroll position, so no picture is ever half drawn.
+- **Pictures that change by themselves** (log, policy) do it only while on screen, for a few turns, and stop as soon as the visitor touches them.
+- **Phones (700px and narrower) and reduced motion:** nothing moves on its own, and the film shows its poster with native controls. Taps still work.
+- **Up to 1000px wide,** the pictures stand up: what ran across runs down one vertical line.
+- **Big screens:** the root font size grows from about a 1600×1000 window, by the smaller of width and height, up to twice the size. Everything is in rem, so the whole page grows with it.
+- Link directly to `#collaboration`, `#past-decisions`, `#code-review`, `#governance` or `#security`.
