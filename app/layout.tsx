@@ -8,7 +8,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
 export const metadata: Metadata = {
   title: 'Wisdom',
   description:
-    'An agent writes the code, the session closes, and the intent is gone. Wisdom keeps every session with the commit it made.',
+    'Keep the intent behind your code. Wisdom keeps each agent session with the commit it made.',
 };
 
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#060706' };

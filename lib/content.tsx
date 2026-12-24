@@ -117,9 +117,9 @@ export const WALKTHROUGH = {
 /** What a company asks before rolling Wisdom out; each answer from the docs (team.md, usage.md, installation.md). */
 export const FAQS: [question: string, answer: ReactNode][] = [
   [
-    "Isn't this just another local coding-agent observability tool?",
+    'How is this different from an observability tool?',
     <>
-      No. Observability tools trace an agent&apos;s calls for a dashboard. Wisdom records the whole
+      Observability tools trace an agent&apos;s calls for a dashboard. Wisdom records the whole
       session and ties each line of a commit to the step that wrote it. Agents read that record too:
       the next session, or a reviewer&apos;s own agent, opens the exact steps behind a change. When
       you work as a team the record is shared too, so a pull request arrives with its intent.
@@ -138,16 +138,16 @@ export const FAQS: [question: string, answer: ReactNode][] = [
     'What happens to secrets and logins in agent transcripts?',
     <>
       Every session is checked for secrets before it leaves a machine, and redacted in the copy that
-      is pushed or shared; the local recording is never changed. Harness logins never travel: they
+      is pushed or shared; the local recording is never changed. Agent logins never travel: they
       stay in each person&apos;s own folder and are never pushed.
     </>,
   ],
   [
     'Is our code sent to an AI model?',
     <>
-      Only for commit guides, and only through each person&apos;s own Claude Code, with a low-cost
-      model by default. The team file sets the model, and <code>wisdom guide off</code> has Wisdom
-      write the guide from the record with no model at all. Recording and reading use no model.
+      Not by default. Recording, reading and the commit guides use no model. There is one option, in
+      beta, to have a model write the guides: it goes through each person&apos;s own Claude Code,
+      and it stays off until they run <code>wisdom guide model on</code>.
     </>,
   ],
   [

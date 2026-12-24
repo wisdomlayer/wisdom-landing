@@ -187,8 +187,7 @@ h2 {
   border-radius: var(--radius);
   background: var(--panel);
 }
-.bar,
-.foot {
+.bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -243,7 +242,7 @@ blockquote::after,
 }
 /* the canvas the Enterprise dashboard draws on */
 .sessions,
-.policy,
+.governance,
 .network {
   border-top: 1px solid var(--line);
   background: radial-gradient(circle at 1px 1px, #1b201e 1px, transparent 0) 0.75rem 0.75rem /
@@ -297,185 +296,192 @@ blockquote::after,
   padding: 0 0.9rem;
 }
 
-/* hero: the words, and a project's commit log */
-.hero .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-}
-.intro {
-  align-self: center;
-  padding: 3rem var(--pad);
-}
-.lede {
-  margin-top: 1.5rem;
-  max-width: 27em;
-  font-size: 1.1875rem;
-  line-height: 1.5;
+/* hero: the words, then GitHub's commit list joined to the session behind the chosen commit */
+.hero .head {
+  align-items: end;
+  padding: 4.5rem var(--pad) 3.5rem;
 }
 .cta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
-.works {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  margin-top: 3.5rem;
-  font-size: 0.9375rem;
-  color: var(--dim);
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
 }
-.works li {
+.history .bar {
+  min-height: 3.25rem;
+}
+.history .bar span:first-child {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
-.works img {
-  width: 1.25rem;
-  height: 1.25rem;
-  object-fit: contain;
-}
-.log {
-  --open: 12.5rem;
-  /* nine rows and one open commit fill the first screen, and leave room for the strip below */
-  --strip: clamp(2.4rem, (100svh - var(--nav) - 2.75rem - var(--open) - 7rem) / var(--n), 4rem);
-  border-left: 1px solid var(--line);
-  background: var(--panel);
-}
-.log .bar {
-  padding-inline: 1.5rem;
-}
-.log .bar span:first-child {
-  font-family: var(--mono);
+.history .bar b {
   color: var(--fg);
 }
-.log ol {
+.history .bar svg {
+  width: 1.35rem;
+  margin-right: 0.25rem;
+  fill: var(--fg);
+}
+/* GitHub's own dark colours, so it reads as GitHub before a word is read */
+.gh {
+  --fg: #f0f6fc;
+  --dim: #9198a1;
+  --faint: #9198a1;
+  --line: #21262d;
+  background: #0d1117;
+}
+.gh .bar {
+  padding: 0 3.5rem 0 var(--pad);
+}
+.gh li + li {
+  border-top: 1px solid var(--line);
+}
+.gh li {
   position: relative;
-  height: calc(var(--n) * var(--strip) + var(--open));
-  overflow: hidden;
 }
-.log li {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--strip);
-  background: var(--panel);
-  box-shadow: inset 0 1px var(--line);
-  transform: translateY(calc(var(--i) * var(--strip)));
-  transition:
-    transform 0.6s var(--ease),
-    background-color 0.3s;
-}
-.log li:first-child {
-  box-shadow: none;
-}
-.log li[data-after='true'] {
-  transform: translateY(calc(var(--i) * var(--strip) + var(--open)));
-}
-.log li[data-open='true'] {
-  height: calc(var(--strip) + var(--open));
-  background: var(--panel2);
-}
-/* the branch, and each commit on it */
-.log li::before,
-.log li::after {
-  content: '';
-  position: absolute;
-  left: 1.75rem;
-  pointer-events: none;
-}
-.log li::before {
-  inset-block: 0;
-  width: 1px;
-  background: var(--line2);
-}
-.log li:first-child::before {
-  top: calc(var(--strip) / 2);
-}
-.log li::after {
-  top: calc(var(--strip) / 2 - 0.25rem);
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-left: calc(0.5px - 0.25rem);
-  background: var(--faint);
-  transition: background-color 0.3s;
-}
-.log li[data-open='true']::after {
-  background: var(--green);
-}
-.log button {
+.gh button {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1.5rem;
   align-items: center;
   width: 100%;
-  height: var(--strip);
-  padding: 0 1.5rem 0 3.25rem;
+  min-height: 4.75rem;
+  padding: 0.75rem 3.5rem 0.75rem var(--pad);
   text-align: left;
-  font-size: 0.9375rem;
+  transition: background-color 0.2s;
 }
-.log button:focus-visible {
+.gh button:focus-visible {
   outline-offset: -3px;
 }
-.log .hash {
-  font: 0.8125rem var(--mono);
-  color: var(--faint);
+.gh button b {
+  font-weight: 600;
+  line-height: 1.35;
 }
-.log .msg {
-  line-height: 1.25;
-  color: var(--dim);
-  transition: color 0.3s;
+.gh button i {
+  white-space: nowrap;
+  font-style: normal;
+  color: #4493f8;
 }
-.log .when {
+.gh button span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--faint);
+  color: var(--dim);
 }
-.log li:hover .msg,
-.log li[data-open='true'] .msg {
-  color: var(--fg);
+.gh .face {
+  width: 1.1rem;
+  border-radius: 50%;
 }
-.log li[data-open='true'] .hash {
+.gh code {
+  grid-area: 1/2/3/3;
+  font-size: 0.8125rem;
+  color: var(--dim);
+}
+.gh [data-open='true'] button {
+  background: #161b22;
+}
+.gh [data-open='true'] code {
   color: var(--green);
 }
-.said {
+/* the chosen commit, joined to its session */
+.gh li::before,
+.gh li::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: 1px;
+  width: 2.5rem;
+  background: var(--green);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.gh li::after {
+  z-index: 1;
+  width: 0.625rem;
+  height: 0.625rem;
+  transform: translate(50%, -50%);
+}
+.gh [data-open='true']::before,
+.gh [data-open='true']::after {
+  opacity: 1;
+}
+.behind {
   display: flex;
   flex-direction: column;
-  height: var(--open);
-  padding: 0.75rem 1.5rem 0.75rem 3.25rem;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.15s,
-    visibility 0s 0.15s;
+  border-left: 1px solid var(--green);
+  background: var(--panel);
 }
-.log li[data-open='true'] .said {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.35s 0.15s;
+.behind .bar {
+  padding: 0 2rem;
 }
-.said .agent {
-  margin-left: 0.4rem;
+.behind .bar svg {
+  fill: var(--green);
 }
-.said blockquote {
+.behind .swap {
+  flex: 1;
+}
+.behind .swap > div {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+.behind .swap p {
+  margin: 0;
+}
+.behind .agent {
+  margin-left: auto;
+}
+.behind blockquote {
   margin: auto 0;
-  font-size: 1.375rem;
+  text-wrap: balance;
+  padding: 1.5rem 0;
+  font-size: 1.5rem;
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
-.said .foot {
-  min-height: 0;
-  font-size: 0.8125rem;
+.behind ul,
+.answers ul {
+  font: 0.875rem/1.9 var(--mono);
+  color: var(--faint);
 }
-.said .foot span:first-child {
-  font-family: var(--mono);
+.behind li::before,
+.answers li::before {
+  content: '';
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.75rem;
+  vertical-align: 0.125rem;
+  background: var(--line2);
+}
+.behind li:last-child,
+.answers .with li {
+  color: var(--fg);
+}
+.behind li:last-child::before,
+.answers .with li::before {
+  background: var(--green);
 }
 
 /* what it is, in three cells */
 .promises li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
   color: var(--dim);
 }
-.promises b {
-  color: var(--fg);
+.promises .agent {
+  font-size: 1rem;
 }
 
 /* the four steps of one decision, and the line that carries a step's name down its section */
@@ -516,7 +522,7 @@ blockquote::after,
   color: var(--faint);
 }
 .map b {
-  margin: 0.2rem 0 0.4rem;
+  margin-top: 0.2rem;
   font-size: 1.25rem;
   letter-spacing: -0.015em;
   color: var(--fg);
@@ -680,12 +686,8 @@ blockquote::after,
 .sessions [data-followed='true'] .panel {
   border-color: var(--green);
 }
-.sessions .bar,
-.sessions .foot {
+.sessions .bar {
   padding: 0 1.25rem;
-}
-.sessions .foot {
-  border-top: 1px solid var(--line);
 }
 .sessions blockquote {
   flex: 1;
@@ -732,12 +734,6 @@ blockquote::after,
   line-height: 1.8;
   color: var(--green);
 }
-.node small {
-  grid-column: 2;
-  font-size: 0.8125rem;
-  color: var(--faint);
-}
-
 /* 2: one request, two answers */
 .answers {
   display: grid;
@@ -756,6 +752,9 @@ blockquote::after,
   line-height: 1.4;
   color: var(--cream);
 }
+.request b {
+  color: var(--fg);
+}
 .request .face {
   width: 2.25rem;
 }
@@ -768,52 +767,22 @@ blockquote::after,
   gap: 1.1rem;
   padding: 2rem var(--pad);
 }
-.answers .with {
+.answers div + div {
   border-left: 1px solid var(--line);
+}
+.answers .with > p {
+  color: var(--fg);
 }
 .answers h3 {
   font-size: 1.25rem;
   letter-spacing: -0.015em;
 }
-.answers ul {
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--line);
-  font: 0.875rem/1.9 var(--mono);
-  color: var(--faint);
-}
-.answers li::before {
-  content: '';
-  display: inline-block;
-  width: 0.375rem;
-  height: 0.375rem;
-  margin-right: 0.75rem;
-  vertical-align: 0.125rem;
-  background: var(--line2);
-}
-.answers .with li:last-child {
-  color: var(--fg);
-}
-.answers .with li:last-child::before {
-  background: var(--green);
-}
-.answers blockquote {
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--green);
-  font-size: 1.1875rem;
-  line-height: 1.4;
-}
-.answers .by {
-  margin-bottom: -0.5rem;
-  font-size: 0.875rem;
-}
+
 .answers .runs {
-  margin: auto calc(-1 * var(--pad)) -2rem;
+  grid-column: 1/-1;
   padding: 1rem var(--pad);
   border-top: 1px solid var(--line);
-  font-weight: 500;
-}
-.answers .with .runs {
-  color: var(--green);
+  font-size: 0.9375rem;
 }
 
 /* 3: the diff, and the session that wrote it */
@@ -909,9 +878,6 @@ blockquote::after,
 .file .string {
   color: #a5d9bb;
 }
-.file .note {
-  color: #7d9688;
-}
 .session ol {
   flex: 1;
 }
@@ -920,7 +886,7 @@ blockquote::after,
 }
 .session li button {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 0.75rem;
   align-items: baseline;
   width: 100%;
@@ -947,10 +913,6 @@ blockquote::after,
 .session li[data-open='true'] button span {
   color: var(--green);
 }
-.session small {
-  font-size: 0.8125rem;
-  color: var(--faint);
-}
 .reply {
   display: grid;
   grid-template-rows: 0fr;
@@ -971,39 +933,147 @@ blockquote::after,
   opacity: 1;
 }
 .moral {
-  padding: 1.25rem var(--side);
+  padding: 1.5rem var(--side);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
   color: var(--fg);
 }
 
-/* 4: one person changes a policy, and every agent gets it */
-.policy {
+/* 4: what people said goes into Wisdom; one playbook comes out */
+.governance {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr) 2rem 18rem;
+  grid-template-columns: minmax(0, 1fr) 2rem 11rem 2rem minmax(0, 1fr);
   align-items: center;
-  padding: 4rem var(--pad);
+  padding-top: 4rem;
 }
-.policy .panel {
-  align-self: stretch;
+.governance ul {
+  position: relative;
+  display: grid;
+  gap: 1rem;
 }
-.policy .panel .bar {
+.governance li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 5.5rem;
   padding: 0 1.25rem;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  background: var(--panel);
+  line-height: 1.35;
+  transition: border-color 0.4s;
 }
-.policy .swap {
-  padding: 1.25rem;
-  font-size: 1.1875rem;
-  line-height: 1.4;
+.governance li[data-on='true'] {
+  z-index: 1;
+  border-color: var(--green);
 }
-.foot > :last-child,
-.why .bar > :last-child {
-  white-space: nowrap;
-}
-.swap b {
-  display: block;
+.governance li > div {
+  flex: 1;
   text-wrap: balance;
 }
-.swap p {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
+.governance li p,
+.governance li b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--faint);
+}
+.governance q {
+  color: var(--cream);
+}
+.governance li b {
+  color: var(--green);
+}
+/* each card's own line to the middle; the one in use is lit */
+.governance li::before,
+.governance li::after {
+  content: '';
+  position: absolute;
+  background: var(--line2);
+  transition: background-color 0.4s;
+}
+.governance li::before {
+  top: calc(50% - 0.5px);
+  width: 2rem;
+  height: 1px;
+}
+.governance li::after {
+  width: 1px;
+  /* from the middle of the card to the middle of the four: half a card and its gap, or one and a half */
+  height: calc(3.25rem + 1px);
+}
+.governance li:first-child::after,
+.governance li:last-child::after {
+  height: calc(9.75rem + 1px);
+}
+.governance li:nth-child(-n + 2)::after {
+  top: calc(50% - 0.5px);
+}
+.governance li:nth-child(n + 3)::after {
+  bottom: calc(50% - 0.5px);
+}
+.governance li[data-on='true']::before,
+.governance li[data-on='true']::after {
+  background: var(--green);
+}
+.from li {
+  margin-left: var(--pad);
+  margin-right: 2rem;
+}
+.from li::before {
+  left: calc(100% + 1px);
+}
+.from li::after {
+  right: calc(-2rem - 1px);
+}
+.to li {
+  margin-left: 2rem;
+  margin-right: var(--pad);
+}
+.to li::before {
+  right: calc(100% + 1px);
+}
+.to li::after {
+  left: calc(-2rem - 1px);
+}
+.link {
+  height: 1px;
+  background: var(--green);
+}
+.maker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 7rem;
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-weight: 600;
+  color: var(--fg);
+}
+.maker svg {
+  width: 2.25rem;
+  fill: var(--green);
+}
+.governance figcaption {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 4rem;
+  padding: 1.25rem var(--pad);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.governance figcaption span:first-child {
+  margin-right: auto;
+}
+
+.why .bar > :last-child {
+  white-space: nowrap;
 }
 .swap {
   display: grid;
@@ -1016,70 +1086,6 @@ blockquote::after,
   opacity: 0;
   visibility: hidden;
   transition: none;
-}
-.tabs {
-  display: flex;
-  align-self: stretch;
-  gap: 1.25rem;
-}
-.tabs button {
-  color: var(--faint);
-  box-shadow: 0 1px transparent;
-  transition: color 0.2s;
-}
-.tabs button:hover,
-.tabs button[aria-pressed='true'] {
-  color: var(--fg);
-}
-.tabs button[aria-pressed='true'] {
-  box-shadow: 0 1px var(--green);
-}
-.link {
-  height: 1px;
-  background: var(--green);
-  transform-origin: 0 50%;
-}
-.policy ul {
-  position: relative;
-  display: grid;
-  gap: 1rem;
-}
-/* the fork: one upright line, and a branch to each person */
-.policy ul::before,
-.policy li::before {
-  content: '';
-  position: absolute;
-  background: var(--green);
-}
-.policy ul::before {
-  left: 0;
-  top: calc(1.75rem - 0.5px);
-  bottom: calc(1.75rem - 0.5px);
-  width: 1px;
-}
-.policy li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  height: 3.5rem;
-  margin-left: 2rem;
-  padding: 0 1rem;
-  border: 1px solid var(--line2);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-.policy li::before {
-  right: 100%;
-  top: calc(50% - 0.5px);
-  width: 2rem;
-  height: 1px;
-}
-.policy li b {
-  font-size: 0.9375rem;
-}
-.policy li .agent {
-  margin-left: auto;
 }
 
 /* your own server: the box is your network, and we are outside it */
@@ -1445,9 +1451,6 @@ footer {
 
 /* Motion. Only transform and opacity move, and scrolling is always the browser's own. */
 @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
-  .link {
-    animation: grow-right 0.5s var(--ease) both;
-  }
   .network > i::after {
     content: '';
     position: absolute;
@@ -1461,16 +1464,6 @@ footer {
   }
   .paste i {
     animation: blink 1.1s steps(1) infinite;
-  }
-}
-@keyframes grow-down {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes grow-right {
-  from {
-    transform: scaleX(0);
   }
 }
 @keyframes travel {
@@ -1523,17 +1516,8 @@ footer {
   h2 {
     font-size: 2.35rem;
   }
-  .hero .wrap,
   .why {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .intro {
-    padding-block: 5rem;
-  }
-  .log {
-    --strip: 3rem;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
   .head {
     gap: 2.5rem;
@@ -1641,36 +1625,85 @@ footer {
     left: calc(-1.6875rem + 0.5px);
     top: 0.75rem;
   }
-  .answers .with {
+  .hero .head {
+    padding-block: 4rem 3rem;
+  }
+  /* the session under the commits; the line runs down to it */
+  .history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gh li::before,
+  .gh li::after {
+    display: none;
+  }
+  .gh button,
+  .gh .bar {
+    padding-right: var(--pad);
+  }
+  .behind {
+    border-left: 0;
+    border-top: 1px solid var(--green);
+  }
+  .behind .bar {
+    padding-inline: var(--pad);
+  }
+  .behind .swap > div {
+    padding: 1.5rem var(--pad);
+  }
+  .answers div + div {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .policy {
+  .governance {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 3rem;
+    padding-top: 3rem;
+  }
+  .governance ul {
+    gap: 0.75rem;
+  }
+  /* one line down the left of the cards, into Wisdom and out of it */
+  .governance ul::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--pad) + 1rem);
+    top: 3.375rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--green);
+  }
+  .governance .to::before {
+    top: 0;
+    bottom: 3.375rem;
+  }
+  .governance li {
+    height: 6.75rem;
+    margin: 0 var(--pad) 0 calc(var(--pad) + 2.25rem);
+    padding: 0 1rem;
+  }
+  .governance li::before {
+    left: auto;
+    right: 100%;
+    width: 1.25rem;
+    background: var(--green);
+  }
+  .governance li::after {
+    display: none;
   }
   .link {
     width: 1px;
-    height: 2.5rem;
-    margin-left: 2.25rem;
-    transform-origin: 50% 0;
-    animation-name: grow-down;
-  }
-  .link.fork {
     height: 1.5rem;
+    margin-left: calc(var(--pad) + 1rem);
   }
-  .policy ul {
-    padding-top: 0.5rem;
+  .maker {
+    flex-direction: row;
+    height: 4rem;
+    margin: 0 var(--pad);
   }
-  .policy ul::before {
-    left: 2.25rem;
-    top: 0;
+  .governance figcaption {
+    margin-top: 3rem;
   }
-  .policy li {
-    margin-left: 4rem;
-  }
-  .policy li::before {
-    width: 1.75rem;
+  .governance figcaption span:first-child {
+    flex-basis: 100%;
   }
   .network {
     grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
@@ -1764,65 +1797,31 @@ footer {
   h2 {
     font-size: 2rem;
   }
-  .intro {
-    padding-block: 3.5rem 3rem;
-  }
-  .lede,
   .head p,
   .talk > div:first-child p {
     font-size: 1.0625rem;
   }
-  .works {
-    margin-top: 2.5rem;
+  .hero .head {
+    padding-block: 3rem 2.5rem;
   }
-  .log .bar {
-    padding-inline: 1.25rem;
-  }
-  .log li::before,
-  .log li::after {
-    left: 1.25rem;
-  }
-  .log button {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.75rem;
-    padding: 0 1.25rem 0 2.25rem;
-    font-size: 0.875rem;
-  }
-  .log {
-    --strip: 3.5rem;
-  }
-  .log .hash {
+  .gh button i {
     display: none;
   }
-  .said {
-    padding: 0.5rem 1.25rem 0.75rem 2.25rem;
+  .gh button {
+    min-height: 4.25rem;
+    font-size: 0.9375rem;
   }
-  .said blockquote {
-    font-size: 1.1875rem;
+  .behind blockquote {
+    font-size: 1.25rem;
   }
+  /* who and which agent on one row, the words under it */
   .request {
     flex-wrap: wrap;
-    align-items: flex-start;
+    gap: 0.75rem;
   }
   .request > span:not(.agent) {
-    flex: 1;
-    min-width: 0;
-  }
-  .request .agent {
-    flex-basis: 100%;
-    margin-left: 3.25rem;
-  }
-  .request {
-    row-gap: 0.75rem;
-  }
-  .file > p {
-    flex-wrap: wrap;
-  }
-  .file > p code {
-    flex: 1 1 70%;
-  }
-  .file button {
     order: 1;
+    flex-basis: 100%;
   }
   .file pre {
     font-size: 0.75rem;

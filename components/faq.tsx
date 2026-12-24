@@ -6,7 +6,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title">
       <div className="wrap faq">
         <div>
-          <h2 id="faq-title">Asked by teams.</h2>
+          <h2 id="faq-title">Common questions.</h2>
           <p>
             More in the{' '}
             <a href={`${LINKS.docs}/concepts/privacy/`} target="_blank" rel="noopener noreferrer">
@@ -24,8 +24,8 @@ export function Faq() {
           </p>
         </div>
         <div>
-          {FAQS.map(([q, a], i) => (
-            <details key={q} open={i === 0}>
+          {FAQS.map(([q, a]) => (
+            <details key={q}>
               <summary>
                 {q}
                 <svg viewBox="0 0 16 16" aria-hidden="true">

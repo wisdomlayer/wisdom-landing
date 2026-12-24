@@ -1,57 +1,82 @@
 'use client';
 
-import type { CSSProperties } from 'react';
-import { AGENT_OF, COMMITS, FOLLOWED } from '@/lib/commits';
+import { AGENT_OF, COMMITS, OPENS_ON } from '@/lib/commits';
+import { GITHUB_ICON } from '@/lib/content';
 import { useSteps } from '@/lib/motion';
-import { AgentName, Face } from './people';
+import { AgentName, Face, MARK } from './people';
 
-// newest first, as git log lists them
+// newest first, as GitHub lists them
 const LOG = COMMITS.toReversed();
+const START = LOG.findIndex((c) => c.hash === OPENS_ON);
 
-/** The hero: a project's commit log. Opening a commit shows who asked for it, and in what words. */
+/** The hero: a commit list as GitHub shows it, joined to the session behind the chosen commit, in Wisdom. */
 export function History() {
-  const start = LOG.findIndex((c) => c.hash === FOLLOWED);
-  const { step, pick, watch } = useSteps(LOG.length, 4200, LOG.length, start);
+  const { step, pick, watch } = useSteps(LOG.length, 4200, LOG.length, START);
   return (
-    <div className="log" ref={watch} style={{ '--n': LOG.length } as CSSProperties}>
-      <p className="bar">
-        <span>acme/billing</span>
-        <span>main</span>
-      </p>
-      <ol aria-label="Commits on main">
-        {LOG.map((c, i) => (
-          <li
-            key={c.hash}
-            data-open={i === step}
-            data-after={i > step}
-            style={{ '--i': i } as CSSProperties}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && pick(i)}
-          >
-            <button
-              type="button"
-              aria-expanded={i === step}
-              aria-controls={`commit-${c.hash}`}
-              onClick={() => pick(i)}
-            >
-              <span className="hash">{c.hash}</span>
-              <span className="msg">{c.message}</span>
-              <span className="when">{c.when}</span>
-            </button>
-            <div className="said" id={`commit-${c.hash}`}>
+    <figure
+      className="history"
+      ref={watch}
+      aria-label="Commits on GitHub, and beside them the agent session behind the chosen commit, in Wisdom"
+    >
+      <div className="gh">
+        <p className="bar">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={GITHUB_ICON} />
+            </svg>
+            acme / billing / <b>Commits</b>
+          </span>
+          <span>What changed</span>
+        </p>
+        <ol>
+          {LOG.map((c, i) => (
+            <li key={c.hash} data-open={i === step}>
+              <button
+                type="button"
+                aria-pressed={i === step}
+                onClick={() => pick(i)}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && pick(i)}
+              >
+                <b>
+                  {c.message} <i>(#{c.pr})</i>
+                </b>
+                <span>
+                  <Face who={c.who} />
+                  {c.who} committed {c.when}
+                </span>
+                <code>{c.hash}</code>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="behind">
+        <p className="bar">
+          <span>
+            <svg viewBox="0 0 29 17" aria-hidden="true">
+              <path d={MARK} />
+            </svg>
+            <b>Wisdom</b>
+          </span>
+          <span>Why it changed</span>
+        </p>
+        <div className="swap">
+          {LOG.map((c, i) => (
+            <div key={c.hash} aria-hidden={i !== step}>
               <p className="by">
                 <Face who={c.who} />
-                <b>{c.who}</b> asked
+                <b>{c.who}</b>
                 <AgentName agent={AGENT_OF[c.who]} />
               </p>
               <blockquote>{c.said}</blockquote>
-              <p className="foot">
-                <span>{c.files}</span>
-                <span>{c.turns} turns</span>
-              </p>
+              <ul>
+                <li>Edited {c.file}</li>
+                <li>Committed {c.hash}</li>
+              </ul>
             </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+          ))}
+        </div>
+      </div>
+    </figure>
   );
 }

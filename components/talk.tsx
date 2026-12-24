@@ -30,11 +30,8 @@ export function Talk() {
     <section id="talk" aria-labelledby="talk-title">
       <div className="wrap talk">
         <div>
-          <h2 id="talk-title">Questions? Let&apos;s talk.</h2>
-          <p>
-            Book a 30-minute call with us. We&apos;ll show you Wisdom Enterprise, help you set it
-            up, or answer any questions.
-          </p>
+          <h2 id="talk-title">See it with your team.</h2>
+          <p>A 30-minute call with the founders of Wisdom.</p>
           <ul aria-label="You'll talk to">
             {FOUNDERS.map(([name, github, role]) => (
               <li key={github}>

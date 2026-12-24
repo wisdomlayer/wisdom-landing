@@ -41,18 +41,21 @@ test('the nav leads to the page, the docs, GitHub and a demo; every link on the 
   expect(dead).toEqual([]);
 });
 
-test('the log opens commits by itself until the visitor picks one', async ({ page }) => {
+test('the hero shows the session behind each commit by itself until the visitor picks one', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const open = page.locator('.log li[data-open=true]');
-  await expect(open).toContainText('take the lock out');
-  await expect(open).toContainText('we promised it in their contracts', { timeout: 6000 });
-  await page.getByRole('button', { name: /Stop multiplying yen by 100/ }).hover();
-  await expect(open).toContainText('yen has no cents');
+  const session = page.locator('.behind .swap > [aria-hidden=false]');
+  await expect(session).toContainText('a customer paid twice');
+  await expect(session).toContainText("northwind's system rejected", { timeout: 6000 });
+  await page.getByRole('button', { name: /Attach invoices as a PDF/ }).hover();
+  await expect(session).toContainText('open links in emails');
   await page.waitForTimeout(5000);
-  await expect(open).toContainText('yen has no cents');
-  await expect(open).toHaveCount(1);
-  await expect(page.locator('.log .said:visible')).toHaveCount(1);
+  await expect(session).toContainText('open links in emails');
+  // the chosen commit and the session name the same commit
+  const hash = await page.locator('.gh [data-open=true] code').innerText();
+  await expect(session).toContainText(`Committed ${hash}`);
 });
 
 test('the film is an MP4 that plays muted and stays paused once paused, and seeks', async ({
@@ -118,16 +121,18 @@ test('each session is joined to its own commit, on one shared line', async ({ pa
     expect(nodes).toHaveLength(3);
     expect(new Set(nodes.map((n) => (width > 1000 ? n.top : n.left))).size).toBe(1);
   }
-  // the same commits, with the same words, as in the log
+  // the same commits, with the same words, as in the hero
   for (const li of await page.locator('.sessions li').all()) {
-    const inLog = page.locator('.log li', { hasText: await li.locator('code').innerText() });
+    const inLog = page.locator('.behind .swap > div', {
+      hasText: await li.locator('code').innerText(),
+    });
     await expect(inLog).toContainText(await li.locator('blockquote').innerText());
   }
 });
 
-test('the same request is answered without and with Wisdom', async ({ page }) => {
+test('the same request is answered with and without Wisdom', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText(/no reason was recorded/)).toBeVisible();
+  await expect(page.getByText(/Ask Karan Mehta before you ship this/)).toBeVisible();
   await expect(page.getByText(/there is a recorded reason/)).toBeVisible();
 });
 
@@ -135,23 +140,28 @@ test('"Why?" on a file opens the turn that wrote it', async ({ page }) => {
   await page.goto('/#code-review');
   const open = page.locator('.session li[data-open=true]');
   await expect(open).toContainText('take the lock out');
-  await page.getByRole('button', { name: 'Why src/overdue.ts? Turn 1' }).click();
+  await page.getByRole('button', { name: 'Why src/overdue.ts?' }).click();
   await expect(open).toHaveCount(1);
   await expect(open).toContainText("lock their account once they're 14 days late");
   await expect(page.getByText(/locks at the 9am run/)).toBeVisible();
 });
 
-test('a change of mind changes the policy, and it is marked as planned', async ({ page }) => {
+test('each part of the playbook lights the session it came from', async ({ page }) => {
   await page.goto('/#governance');
-  const section = page.locator('#governance');
-  await section.getByRole('button', { name: 'Today' }).click();
-  await expect(section.getByText(/when a payment is 30 days late/)).toBeVisible();
-  await expect(section.getByText('Never lock an account for paying late.')).toBeHidden();
-  await expect(section.getByText('Version 2')).toBeVisible();
-  await expect(section.getByRole('link', { name: /Planned for Enterprise/ })).toHaveAttribute(
-    'href',
-    '#talk',
-  );
+  const from = page.locator('#governance .from li');
+  const to = page.locator('#governance .to li');
+  for (const [i, who, kind] of [
+    [0, 'Karan', 'Policy'],
+    [1, 'Priya', 'Skill'],
+    [2, 'Arjun', 'Decision'],
+    [3, 'Mina', 'Guide'],
+  ] as const) {
+    await expect(from.nth(i)).toContainText(who);
+    await expect(to.nth(i)).toContainText(kind);
+    await to.nth(i).hover();
+    await expect(from.nth(i)).toHaveAttribute('data-on', 'true');
+    await expect(page.locator('#governance [data-on=true]')).toHaveCount(2);
+  }
 });
 
 test('the setup prompt is copied whole', async ({ page, context }) => {
@@ -181,12 +191,12 @@ test('phones: nothing moves on its own, and a tap still opens a commit', async (
   await expect(video).toHaveJSProperty('controls', true);
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await expect(page.locator('.scrub')).toHaveCount(0);
-  const open = page.locator('.log li[data-open=true]');
-  await page.locator('.log').scrollIntoViewIfNeeded();
+  const session = page.locator('.behind .swap > [aria-hidden=false]');
+  await page.locator('.history').scrollIntoViewIfNeeded();
   await page.waitForTimeout(4600);
-  await expect(open).toContainText('take the lock out');
-  await page.getByRole('button', { name: /Skip the bank import/ }).click();
-  await expect(open).toContainText('skip sundays');
+  await expect(session).toContainText('a customer paid twice');
+  await page.getByRole('button', { name: /Attach invoices as a PDF/ }).click();
+  await expect(session).toContainText('open links in emails');
 });
 
 test('reduced motion: nothing plays on its own', async ({ browser }) => {
@@ -197,7 +207,9 @@ test('reduced motion: nothing plays on its own', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await page.waitForTimeout(4600);
-  await expect(page.locator('.log li[data-open=true]')).toContainText('take the lock out');
+  await expect(page.locator('.behind .swap > [aria-hidden=false]')).toContainText(
+    'a customer paid twice',
+  );
   const video = page.locator('.film video');
   await video.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
