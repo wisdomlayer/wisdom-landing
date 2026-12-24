@@ -51,6 +51,10 @@ test('the walkthrough is an MP4 that plays muted and stays paused once paused, a
   await expect
     .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
     .toBeGreaterThan(60);
+  await page.getByRole('button', { name: 'Turn sound on' }).click();
+  await expect(video).toHaveJSProperty('muted', false);
+  await page.getByRole('button', { name: 'Turn sound off' }).click();
+  await expect(video).toHaveJSProperty('muted', true);
 });
 
 test('the shared history diagram follows the demo', async ({ page }) => {

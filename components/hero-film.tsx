@@ -2,14 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { WALKTHROUGH } from '@/lib/content';
-import { FILM_DURATION } from '@/lib/film';
 import { useMotionAllowed } from '@/lib/motion';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /**
  * The walkthrough: the film as an MP4, muted and looping, under a plain video bar (play, a draggable
- * progress line, time, full screen). Plays only while on screen and stays paused once the visitor pauses
+ * progress line, time, sound, full screen). Plays only while on screen and stays paused once the visitor pauses
  * it. Phones and reduced motion get the poster and native controls instead of autoplay.
  */
 export function HeroFilm() {
@@ -18,6 +17,7 @@ export function HeroFilm() {
   const time = useRef<HTMLSpanElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const moving = useMotionAllowed();
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function HeroFilm() {
     let raf = 0;
     // progress is painted straight onto the bar, not through React state, so playback never re-renders
     const paint = () => {
-      const d = v.duration || FILM_DURATION,
+      const d = v.duration || WALKTHROUGH.duration,
         b = bar.current;
       if (b) {
         b.value = String(v.currentTime);
@@ -67,11 +67,18 @@ export function HeroFilm() {
       v.pause();
     }
   };
+  const toggleSound = () => {
+    const v = video.current!;
+    v.muted = !v.muted;
+  };
   const seek = (e: React.FormEvent<HTMLInputElement>) => {
     const v = video.current!,
       t = Number(e.currentTarget.value);
     v.currentTime = t;
-    e.currentTarget.style.setProperty('--p', `${(t / (v.duration || FILM_DURATION)) * 100}%`);
+    e.currentTarget.style.setProperty(
+      '--p',
+      `${(t / (v.duration || WALKTHROUGH.duration)) * 100}%`,
+    );
   };
   const fullScreen = () => {
     const v = video.current! as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
@@ -86,12 +93,13 @@ export function HeroFilm() {
           ref={video}
           src={WALKTHROUGH.src}
           poster={WALKTHROUGH.poster}
-          muted
+          muted={muted}
+          onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
           loop
           playsInline
           preload={moving ? 'auto' : 'metadata'}
           controls={!moving}
-          aria-label="Walkthrough of Wisdom: recording, reading, the dashboard and team mode"
+          aria-label="A team ships a change nobody remembers the reason against. With Wisdom, the agent finds the reason first."
         />
       </div>
       {moving && (
@@ -118,15 +126,32 @@ export function HeroFilm() {
             className="bar"
             type="range"
             min={0}
-            max={FILM_DURATION}
+            max={WALKTHROUGH.duration}
             step={0.01}
             defaultValue={0}
             onInput={seek}
             aria-label="Seek"
           />
           <span className="time" ref={time}>
-            {`0:00 / ${clock(FILM_DURATION)}`}
+            {`0:00 / ${clock(WALKTHROUGH.duration)}`}
           </span>
+          <button
+            className="fs"
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 6v4h2.5L8 13V3L4.5 6Z" />
+              <path
+                d={
+                  muted
+                    ? 'm11 6.2 3.6 3.6m0-3.6L11 9.8'
+                    : 'M10.8 5.8a3 3 0 0 1 0 4.4M12.8 3.8a6 6 0 0 1 0 8.4'
+                }
+              />
+            </svg>
+          </button>
           <button className="fs" type="button" onClick={fullScreen} aria-label="Full screen">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
