@@ -3,7 +3,7 @@ import { AgentName, Face } from './people';
 
 const at = COMMITS.findIndex((c) => c.hash === FOLLOWED);
 
-/** The followed commit and its neighbours: three people's sessions, each joined to its commit on one line, the way the Enterprise dashboard draws it. */
+/** The followed commit and its neighbours: three people's sessions, each joined to its commit on one line, the way the Wisdom Server dashboard draws it. */
 export function Sessions() {
   return (
     <figure

@@ -2,13 +2,13 @@
 
 The Wisdom landing page: a Next.js app that renders to one static page.
 
-One frame runs down the page: two rails, hairlines between sections, and every picture flush in its own cells. Each picture looks like the Enterprise dashboard, and lines are straight or turn at right angles.
+One frame runs down the page: two rails, hairlines between sections, and every picture flush in its own cells. Each picture looks like the Wisdom Server dashboard, and lines are straight or turn at right angles.
 
-- **Hero:** the solution first ("Keep the intent behind your code."), what we build in the line under it. The picture is GitHub's commit list, in GitHub's colours, joined to the session behind the chosen commit: what changed, and why. It opens on `OPENS_ON`, a commit that needs no story. Below it, one strip of facts and the Enterprise film.
+- **Hero:** the solution first ("Keep the intent behind your code."), what we build in the line under it. The picture is GitHub's commit list, in GitHub's colours, joined to the session behind the chosen commit: what changed, and why. It opens on `OPENS_ON`, a commit that needs no story. Below it, one strip of facts and the demo film.
 - **Follow one decision:** the map. Every section after it follows the same commit, `9c983e2`, in the order things happen, and its name stays under the menu while you read.
   1. **Collaboration:** three sessions from three agents, each joined to its commit on one line.
-  2. **Review:** the diff beside the session that wrote it; "Why?" on a file opens the turn. Wisdom Enterprise.
-  3. **Past decisions:** ten months later, the same request with Wisdom and without it. This is in open-source Wisdom.
+  2. **Review:** the diff beside the session that wrote it; "Why?" on a file opens the turn. Wisdom Server.
+  3. **Past decisions:** ten months later, the same request with Wisdom and without it. This is in Wisdom itself.
   4. **Governance:** sessions go into Wisdom and one playbook comes out for every agent: policies, skills, decisions, guides. Decisions and guides exist today; policies and skills made from sessions do not yet.
 - **Security:** the box is the customer's network. The server is joined to GitHub; we are outside and joined to nothing.
 - **Footer:** the wordmark, with the bot as its "o".
@@ -22,7 +22,7 @@ Plex Sans is us, Plex Mono is the machine, and cream is what a person said. Gree
 - The answers with and without Wisdom are real Claude Code answers, word for word and shortened, from `../wisdom-demo-film/real-runs`. So is the count, 3 of 3 runs each way.
 - Commit `9c983e2` is from that same project: Karan's words and the agent's replies (their first sentences). Its code in Review is shortened and renamed so a visitor can read it. The other commits in `lib/commits.ts` are written for this page, and so are the playbook under Governance.
 - The project lives in one file, `lib/commits.ts`, so a person, an agent, a hash or a quote is the same wherever it appears. Each person keeps to one agent. Every commit must look odd in the code until you read what was said, and must make sense to somebody who runs billing.
-- The facts under "It runs on your own server" come from `server/SETUP.md` and `server/GITHUB.md` in `wisdom-enterprise`. The server contacts GitHub and nothing else.
+- The facts under "It runs on your own server" come from `server/SETUP.md` and `server/GITHUB.md` in `wisdom-server`. The server contacts GitHub and nothing else.
 
 ## Run
 
@@ -63,7 +63,7 @@ To run them side by side: `npx playwright test --fully-parallel --workers=4`.
 
 ## The film
 
-The page plays the Wisdom Enterprise demo film: music only, muted until the visitor turns the sound on. Its source and its 4K master are in `../wisdom-demo-film`, which has its own README. To update the site's copy after a new render (2560×1440, 60 fps):
+The page plays the demo film, which still says Wisdom Enterprise, the earlier name of Wisdom Server: music only, muted until the visitor turns the sound on. Its source and its 4K master are in `../wisdom-demo-film`, which has its own README. To update the site's copy after a new render (2560×1440, 60 fps):
 
 ```sh
 ffmpeg -i ../wisdom-demo-film/wisdom-enterprise-demo.mp4 -vf scale=2560:1440:flags=lanczos -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart public/film/wisdom-enterprise-demo.mp4

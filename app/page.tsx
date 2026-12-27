@@ -108,7 +108,7 @@ export default function Home() {
               ))}
             </li>
             <li>Runs on your own server</li>
-            <li>The recorder is open source</li>
+            <li>All of it is open source</li>
           </ul>
         </section>
 
@@ -168,7 +168,7 @@ export default function Home() {
                 <h2>Review the why before it merges.</h2>
                 <div>
                   <p>
-                    With Wisdom Enterprise, the session that wrote the code opens right next to the
+                    With Wisdom Server, the session that wrote the code opens right next to the
                     diff.
                   </p>
                   <a className="more" href="#talk">
@@ -228,7 +228,15 @@ export default function Home() {
           <div className="wrap">
             <div className="head">
               <h2>It runs on your own server.</h2>
-              <p>Your company runs Wisdom Enterprise itself. Nothing is sent to us.</p>
+              <div>
+                <p>
+                  Wisdom Server is free and open source. Your company runs it itself, and nothing is
+                  sent to us.
+                </p>
+                <a className="more" href={`${LINKS.docs}/server/set-up-the-server/`} {...blank}>
+                  Set up the server
+                </a>
+              </div>
             </div>
             <Network />
             <dl className="cells facts">
