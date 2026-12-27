@@ -7,7 +7,7 @@ import { useMotionAllowed } from '@/lib/motion';
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /**
- * The walkthrough: the film as an MP4, muted and looping, under a plain video bar (play, a draggable
+ * The film as an MP4, muted and looping, under a plain video bar (play, a draggable
  * progress line, time, sound, full screen). Plays only while on screen and stays paused once the visitor pauses
  * it. Phones and reduced motion get the poster and native controls instead of autoplay.
  */
@@ -97,7 +97,7 @@ export function HeroFilm() {
           onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
           loop
           playsInline
-          preload={moving ? 'auto' : 'metadata'}
+          preload="metadata"
           controls={!moving}
           aria-label="A team ships a change nobody remembers the reason against. With Wisdom, the agent finds the reason first."
         />
@@ -123,7 +123,7 @@ export function HeroFilm() {
           </button>
           <input
             ref={bar}
-            className="bar"
+            className="seek"
             type="range"
             min={0}
             max={WALKTHROUGH.duration}
