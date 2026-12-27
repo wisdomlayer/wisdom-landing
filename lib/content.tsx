@@ -41,12 +41,12 @@ Rules:
 - Never ask me for a password, token or key, and never let me paste one into this chat. They go only into the prompts of the commands I run myself.
 - On Windows PowerShell with scripts blocked, use npm.cmd and wisdom.cmd.
 
-1. Look. Run \`node --version\`, \`git rev-parse --show-toplevel\`, \`git remote -v\`, \`wisdom --version\`, \`npm view @wisdomlayer/wisdom version\`, \`npm ls -g --depth=0 @oqura/wisdom\` and \`git ls-files wisdom-team.yaml\`. An error or an empty answer from these is an answer (not installed, not a git repository), not a failure.
+1. Look. Run \`node --version\`, \`git rev-parse --show-toplevel\`, \`git remote -v\`, \`wisdom --version\`, \`npm view @wisdomlayer/wisdom version\`, \`npm ls -g --depth=0\` and \`git ls-files wisdom-team.yaml\`. An error or an empty answer from these is an answer (not installed, not a git repository), not a failure.
    - Node older than 24: stop and tell me.
    - In a git repository, work from its top folder from now on. Not a git repository: go on; Wisdom records here, but commit records and team mode need git.
 
 2. Install or update. Never npx. If npm needs sudo or admin rights, stop and tell me. If npm fails with EBUSY or EPERM, Wisdom is still running for another project: stop and tell me to run \`wisdom daemon stop\` there.
-   - @oqura/wisdom is installed (Wisdom 0.6.2 or older, under its old name): \`wisdom daemon stop\`, \`npm uninstall -g @oqura/wisdom\`, then \`npm install -g @wisdomlayer/wisdom\`.
+   - \`wisdom\` works but @wisdomlayer/wisdom is not in the npm list (Wisdom 0.6.2 or older, under an earlier name): \`wisdom daemon stop\`, \`npm uninstall -g\` with the name of the listed package that ends in /wisdom, then \`npm install -g @wisdomlayer/wisdom\`.
    - Not installed: \`npm install -g @wisdomlayer/wisdom\`. Exactly that name.
    - Older than the newest: \`wisdom daemon stop\`, then \`npm install -g @wisdomlayer/wisdom@latest\`.
 
