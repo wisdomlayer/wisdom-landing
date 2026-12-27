@@ -107,7 +107,7 @@ Rules:
    - Then \`git switch -c wisdom-dashboard\`, \`git add .github/workflows/ wisdom-team.yaml\`, \`git commit -m "Add the Wisdom team dashboard"\`, with exactly that message. Ask me: **Push this branch and open a pull request?** On yes: \`git push -u origin wisdom-dashboard\` and \`gh pr create --base <main branch> --head wisdom-dashboard --title "Add the Wisdom team dashboard" --body "Builds and deploys the team's Wisdom dashboard, checks pull requests, and links GitHub's squash and rebase merges."\`, with exactly that body, and show me the link.
    - Tell me: once I merge it, GitHub Actions builds the dashboard, and a few minutes later it is at the address the command printed (\`wisdom view commits --team\` prints it too). Teammates sign in with GitHub.`;
 
-/** The film under the hero: the Wisdom Enterprise film (see README, "The film"). `duration` is in seconds. */
+/** The film under the hero: the demo film (see README, "The film"). `duration` is in seconds. */
 export const WALKTHROUGH = {
   src: '/film/wisdom-enterprise-demo.mp4',
   poster: '/film/wisdom-enterprise-demo-poster.jpg',
@@ -128,10 +128,10 @@ export const FAQS: [question: string, answer: ReactNode][] = [
   [
     'Where is our data stored? Does anything come to you?',
     <>
-      Nothing comes to us. In open-source Wisdom, each recording stays in the project&apos;s{' '}
-      <code>.wisdom/</code> folder on the machine that made it, and team mode sends sessions only
-      through your own git remote, as hidden refs next to your code. With Wisdom Enterprise, your
-      team&apos;s sessions and commit records are kept on a server that your company runs.
+      Nothing comes to us. Each recording stays in the project&apos;s <code>.wisdom/</code> folder
+      on the machine that made it, and team mode sends sessions only through your own git remote, as
+      hidden refs next to your code. With Wisdom Server, your team&apos;s sessions and commit
+      records are kept on a server that your company runs instead.
     </>,
   ],
   [

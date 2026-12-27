@@ -240,7 +240,7 @@ blockquote::after,
 .session li b::after {
   content: '\201d';
 }
-/* the canvas the Enterprise dashboard draws on */
+/* the canvas the Wisdom Server dashboard draws on */
 .sessions,
 .governance,
 .network {
