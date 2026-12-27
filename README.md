@@ -4,7 +4,7 @@ The Wisdom landing page: a Next.js app that renders to one static page.
 
 One frame runs down the page: two rails, hairlines between sections, and every picture flush in its own cells. Each picture looks like the Enterprise dashboard, and lines are straight or turn at right angles.
 
-- **Hero:** the solution first ("Keep the intent behind your code."), the problem in the line under it. The picture is GitHub's commit list, in GitHub's colours, joined to the session behind the chosen commit: what changed, and why. It opens on `OPENS_ON`, a commit that needs no story. Below it, one strip of facts and the Enterprise film.
+- **Hero:** the solution first ("Keep the intent behind your code."), what we build in the line under it. The picture is GitHub's commit list, in GitHub's colours, joined to the session behind the chosen commit: what changed, and why. It opens on `OPENS_ON`, a commit that needs no story. Below it, one strip of facts and the Enterprise film.
 - **Follow one decision:** the map. Every section after it follows the same commit, `9c983e2`, in the order things happen, and its name stays under the menu while you read.
   1. **Collaboration:** three sessions from three agents, each joined to its commit on one line.
   2. **Review:** the diff beside the session that wrote it; "Why?" on a file opens the turn. Wisdom Enterprise.

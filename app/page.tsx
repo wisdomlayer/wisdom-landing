@@ -83,8 +83,8 @@ export default function Home() {
               <h1>Keep the intent behind your code.</h1>
               <div>
                 <p>
-                  Agent sessions close, and the reasons go with them. Wisdom keeps each session with
-                  its commit, where your team and agents can find it.
+                  We build the infrastructure that stores the why behind your code and makes it
+                  accessible to your teams and agents.
                 </p>
                 <div className="cta">
                   <a className="btn" href="#talk">
